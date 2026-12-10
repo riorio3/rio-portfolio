@@ -4,18 +4,18 @@
       <stop offset="0%" stop-color="#131218" />
       <stop offset="100%" stop-color="#070709" />
     </linearGradient>
-    <radialGradient id="aura" cx="50%" cy="42%" r="55%">
+    <radialGradient id="aura" cx="48%" cy="42%" r="55%">
       <stop offset="0%" stop-color="#e5c07b" stop-opacity="0.22" />
       <stop offset="100%" stop-color="#e5c07b" stop-opacity="0" />
     </radialGradient>
     <linearGradient id="rim" x1="2" y1="2" x2="30" y2="30" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#e5c07b" stop-opacity="0.6" />
       <stop offset="55%" stop-color="#ffffff" stop-opacity="0.14" />
-      <stop offset="100%" stop-color="#34d399" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="#34d399" stop-opacity="0.48" />
     </linearGradient>
-    <linearGradient id="gold" x1="7" y1="9" x2="25" y2="23" gradientUnits="userSpaceOnUse">
+    <linearGradient id="gold" x1="5" y1="12" x2="26" y2="22" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#fffdf7" />
-      <stop offset="52%" stop-color="#e5c07b" />
+      <stop offset="55%" stop-color="#e5c07b" />
       <stop offset="100%" stop-color="#c69848" />
     </linearGradient>
   </defs>
@@ -24,22 +24,31 @@
   <rect x="1" y="1" width="30" height="30" rx="8" fill="url(#bg)" stroke="url(#rim)" stroke-width="1.25" />
   <rect x="1.6" y="1.6" width="28.8" height="28.8" rx="7.4" fill="url(#aura)" />
 
-  <!-- Custom geometric RZ monogram -->
+  <!-- r -->
   <path
-    d="M7.2 22.1V9.9H11.9C13.9 9.9 15 11.1 15 12.8C15 14.5 13.9 15.7 11.9 15.7H7.2M11.4 15.7L15 22.1"
+    d="M5.9 21.5V13.4M5.9 16.4C6.4 14.1 8 13.3 10.5 13.4"
     stroke="url(#gold)"
-    stroke-width="2.35"
-    stroke-linecap="round"
-    stroke-linejoin="round"
-  />
-  <path
-    d="M18.1 9.9H24.7L18.1 22.1H24.7"
-    stroke="url(#gold)"
-    stroke-width="2.35"
+    stroke-width="2.5"
     stroke-linecap="round"
     stroke-linejoin="round"
   />
 
-  <!-- Bioluminescent live dot -->
-  <circle cx="25.6" cy="6.2" r="1.7" fill="#34d399" />
+  <!-- i stem + bioluminescent emerald dot -->
+  <path
+    d="M14.5 21.5V13.5"
+    stroke="url(#gold)"
+    stroke-width="2.5"
+    stroke-linecap="round"
+  />
+  <circle cx="14.5" cy="9.0" r="3.2" fill="#34d399" fill-opacity="0.24" />
+  <circle cx="14.5" cy="9.0" r="1.85" fill="#34d399" />
+
+  <!-- o -->
+  <circle
+    cx="22.0"
+    cy="17.5"
+    r="3.85"
+    stroke="url(#gold)"
+    stroke-width="2.5"
+  />
 </svg>
