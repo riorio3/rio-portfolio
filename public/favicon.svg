@@ -1,54 +1,32 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
   <defs>
-    <linearGradient id="bg" x1="4" y1="2" x2="28" y2="30" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#131218" />
-      <stop offset="100%" stop-color="#070709" />
+    <linearGradient id="bg" x1="2" y1="2" x2="30" y2="30" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#13141c" />
+      <stop offset="100%" stop-color="#050507" />
     </linearGradient>
-    <radialGradient id="aura" cx="48%" cy="42%" r="55%">
-      <stop offset="0%" stop-color="#e5c07b" stop-opacity="0.22" />
-      <stop offset="100%" stop-color="#e5c07b" stop-opacity="0" />
-    </radialGradient>
-    <linearGradient id="rim" x1="2" y1="2" x2="30" y2="30" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#e5c07b" stop-opacity="0.6" />
-      <stop offset="55%" stop-color="#ffffff" stop-opacity="0.14" />
-      <stop offset="100%" stop-color="#34d399" stop-opacity="0.48" />
+    <linearGradient id="white" x1="6" y1="12" x2="26" y2="23" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#d6d6e0" />
     </linearGradient>
-    <linearGradient id="gold" x1="5" y1="12" x2="26" y2="22" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#fffdf7" />
-      <stop offset="55%" stop-color="#e5c07b" />
-      <stop offset="100%" stop-color="#c69848" />
+    <linearGradient id="arc" x1="3" y1="22" x2="29" y2="9" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#e5c07b" stop-opacity="0.18" />
+      <stop offset="48%" stop-color="#f5d996" stop-opacity="0.95" />
+      <stop offset="100%" stop-color="#34d399" stop-opacity="0.7" />
     </linearGradient>
   </defs>
 
-  <!-- Obsidian squircle + gold/emerald hairline rim -->
-  <rect x="1" y="1" width="30" height="30" rx="8" fill="url(#bg)" stroke="url(#rim)" stroke-width="1.25" />
-  <rect x="1.6" y="1.6" width="28.8" height="28.8" rx="7.4" fill="url(#aura)" />
+  <rect x="0.8" y="0.8" width="30.4" height="30.4" rx="9" fill="url(#bg)" stroke="rgba(255,255,255,0.14)" stroke-width="1" />
 
-  <!-- r -->
-  <path
-    d="M5.9 21.5V13.4M5.9 16.4C6.4 14.1 8 13.3 10.5 13.4"
-    stroke="url(#gold)"
-    stroke-width="2.5"
-    stroke-linecap="round"
-    stroke-linejoin="round"
-  />
+  <!-- Sweeping gold-to-emerald elliptical orbit around rio -->
+  <ellipse cx="16" cy="17.2" rx="13.2" ry="7.4" transform="rotate(-19 16 17.2)" stroke="url(#arc)" stroke-width="1.05" />
 
-  <!-- i stem + bioluminescent emerald dot -->
-  <path
-    d="M14.5 21.5V13.5"
-    stroke="url(#gold)"
-    stroke-width="2.5"
-    stroke-linecap="round"
-  />
-  <circle cx="14.5" cy="9.0" r="3.2" fill="#34d399" fill-opacity="0.24" />
-  <circle cx="14.5" cy="9.0" r="1.85" fill="#34d399" />
+  <!-- Crisp white architectural rio -->
+  <path d="M5.6 22.8V13.3H8.2V15.1C8.8 13.9 9.9 13.1 11.4 13.2V15.8C9.5 15.7 8.3 16.6 8.3 18.4V22.8H5.6Z" fill="url(#white)" />
+  <rect x="13.3" y="13.3" width="2.75" height="9.5" rx="1.35" fill="url(#white)" />
+  <path fill-rule="evenodd" clip-rule="evenodd" d="M22.3 13.0C25.1 13.0 27.2 15.1 27.2 18.0C27.2 20.9 25.1 23.0 22.3 23.0C19.5 23.0 17.4 20.9 17.4 18.0C17.4 15.1 19.5 13.0 22.3 13.0ZM22.3 15.5C20.9 15.5 20.0 16.5 20.0 18.0C20.0 19.5 20.9 20.5 22.3 20.5C23.7 20.5 24.6 19.5 24.6 18.0C24.6 16.5 23.7 15.5 22.3 15.5Z" fill="url(#white)" />
 
-  <!-- o -->
-  <circle
-    cx="22.0"
-    cy="17.5"
-    r="3.85"
-    stroke="url(#gold)"
-    stroke-width="2.5"
-  />
+  <!-- Glowing emerald star-dot on the upper orbital arc -->
+  <circle cx="14.7" cy="9.5" r="4.0" fill="#34d399" fill-opacity="0.28" />
+  <circle cx="14.7" cy="9.5" r="2.15" fill="#34d399" />
+  <circle cx="14.2" cy="9.0" r="0.65" fill="#ecfdf5" />
 </svg>
