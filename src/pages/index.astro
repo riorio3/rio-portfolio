@@ -40,14 +40,14 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
 
   <style>
     :root {
-      --bg: #070709;
-      --surface: #0c0c10;
-      --surface-hover: #101016;
-      --border: rgba(255, 255, 255, 0.075);
-      --border-hover: rgba(255, 255, 255, 0.18);
-      --text: #f4f4f6;
-      --text-secondary: #8c8c98;
-      --text-muted: #555560;
+      --bg: #0b0c10;
+      --surface: #13151c;
+      --surface-hover: #191c26;
+      --border: rgba(255, 255, 255, 0.13);
+      --border-hover: rgba(255, 255, 255, 0.28);
+      --text: #fafafa;
+      --text-secondary: #b8bcc9;
+      --text-muted: #8d93a6;
       --live: #34d399;
       --amber: #f59e0b;
       --coral: #fb7185;
@@ -79,7 +79,7 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
       min-height: 100vh;
       background-color: var(--bg);
       background-image:
-        radial-gradient(ellipse 72% 40% at 50% 0%, rgba(214, 179, 106, 0.09) 0%, rgba(52, 211, 153, 0.04) 38%, transparent 72%);
+        radial-gradient(ellipse 75% 42% at 50% 0%, rgba(214, 179, 106, 0.13) 0%, rgba(52, 211, 153, 0.06) 40%, transparent 74%);
       overflow-x: hidden;
       position: relative;
     }
@@ -114,8 +114,8 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
       z-index: 40;
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      background: rgba(7, 7, 9, 0.72);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.045);
+      background: rgba(11, 12, 16, 0.82);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.09);
     }
 
     .topbar-inner {
@@ -131,7 +131,7 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
       width: 36px;
       height: 36px;
       border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.24);
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -140,7 +140,7 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
       font-weight: 700;
       letter-spacing: 0.02em;
       color: var(--text);
-      background: rgba(255, 255, 255, 0.02);
+      background: rgba(255, 255, 255, 0.05);
       transition: border-color 0.25s ease, background 0.25s ease, transform 0.25s ease;
     }
 
@@ -240,7 +240,7 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
       font-weight: 600;
       letter-spacing: -0.045em;
       line-height: 0.98;
-      background: linear-gradient(180deg, #fffdf7 8%, #e5dcc8 62%, #a89f8d 100%);
+      background: linear-gradient(180deg, #ffffff 12%, #f5efe0 68%, #d2c7b2 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
@@ -258,7 +258,7 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
       font-family: var(--font-mono);
       font-size: 11px;
       letter-spacing: 0.24em;
-      color: rgba(214, 179, 106, 0.62);
+      color: rgba(232, 198, 126, 0.85);
       user-select: none;
       pointer-events: none;
     }
@@ -366,8 +366,8 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
     .viz-stage {
       position: relative;
       height: 268px;
-      background: #08080c;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.055);
+      background: #0e1017;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.09);
       overflow: hidden;
     }
 
@@ -394,9 +394,9 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
       font-size: 10px;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: rgba(244, 244, 246, 0.6);
-      background: rgba(7, 7, 9, 0.72);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: rgba(244, 244, 248, 0.85);
+      background: rgba(11, 12, 16, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       padding: 4px 8px;
       border-radius: 6px;
       backdrop-filter: blur(6px);
@@ -405,9 +405,9 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
     .hud-readout {
       font-family: var(--font-mono);
       font-size: 10.5px;
-      color: rgba(244, 244, 246, 0.85);
-      background: rgba(7, 7, 9, 0.78);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: rgba(255, 255, 255, 0.94);
+      background: rgba(11, 12, 16, 0.86);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       padding: 4px 9px;
       border-radius: 6px;
       backdrop-filter: blur(6px);
@@ -445,11 +445,11 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
       width: 30px;
       height: 30px;
       border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      color: var(--text-secondary);
+      color: #d4d8e4;
       font-size: 13px;
       flex-shrink: 0;
       transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
@@ -463,7 +463,7 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
     }
 
     .flagship-desc {
-      font-size: 14px;
+      font-size: 14.5px;
       line-height: 1.55;
       color: var(--text-secondary);
     }
@@ -480,9 +480,9 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
     .meta-chip {
       font-family: var(--font-mono);
       font-size: 11px;
-      color: var(--text-muted);
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.06);
+      color: #b4bacb;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.13);
       padding: 4px 9px;
       border-radius: 999px;
     }
@@ -502,7 +502,7 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
       text-align: left;
       position: relative;
       padding: 18px 20px;
-      background: rgba(12, 12, 16, 0.72);
+      background: rgba(19, 21, 28, 0.92);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
       display: flex;
@@ -534,12 +534,12 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
       width: 24px;
       height: 24px;
       border-radius: 7px;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.05);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      color: var(--text-secondary);
+      color: #c7cbd8;
       transition: color 0.25s ease, border-color 0.25s ease;
     }
 
@@ -561,14 +561,15 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
       font-size: 9.5px;
       letter-spacing: 0.09em;
       text-transform: uppercase;
-      color: var(--text-muted);
-      border: 1px solid rgba(255, 255, 255, 0.07);
+      color: #a5acc0;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.14);
       padding: 2px 7px;
       border-radius: 999px;
     }
 
     .lab-desc {
-      font-size: 13px;
+      font-size: 13.5px;
       line-height: 1.5;
       color: var(--text-secondary);
     }
@@ -576,7 +577,7 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
     /* Ambient Horizon Footer */
     .footer-wrap {
       position: relative;
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
       overflow: hidden;
     }
 
@@ -628,11 +629,11 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
       align-items: center;
       gap: 7px;
       font-size: 13.5px;
-      color: var(--text-secondary);
+      color: #cfd4e2;
       padding: 5px 11px;
       border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.04);
       transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
     }
 
@@ -1224,7 +1225,7 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
               y: gy + ((c % 2) * 12 - 6),
               type: (c * 3 + r * 7) % 10,
               size: 11 + ((c + r) % 3) * 2.5,
-              baseAlpha: centerDist < 1 ? 0.06 : 0.14,
+              baseAlpha: centerDist < 1 ? 0.1 : 0.2,
               glow: 0,
               phase: Math.random() * Math.PI * 2
             });
@@ -1310,7 +1311,7 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
         for (let i = 2; i < steps; i += 2) {
           const a = strandA[i];
           const b = strandB[i];
-          const depthAlpha = 0.05 + Math.abs(a.z) * 0.08;
+          const depthAlpha = 0.09 + Math.abs(a.z) * 0.1;
           ctx.beginPath();
           ctx.moveTo(a.x, a.y);
           ctx.lineTo(b.x, b.y);
@@ -1333,8 +1334,8 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
           ctx.lineWidth = 1.15;
           ctx.stroke();
         }
-        strokeStrand(strandA, 'rgba(52, 211, 153, 0.16)');
-        strokeStrand(strandB, 'rgba(214, 179, 106, 0.16)');
+        strokeStrand(strandA, 'rgba(52, 211, 153, 0.24)');
+        strokeStrand(strandB, 'rgba(214, 179, 106, 0.24)');
 
         for (let i = 0; i <= steps; i += 4) {
           const a = strandA[i];
@@ -1415,8 +1416,8 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
                   if (d < 150) boost = 1 - d / 150;
                 }
                 ctx.fillStyle = boost > 0.2
-                  ? `rgba(229, 192, 123, ${0.24 + boost * 0.65})`
-                  : `rgba(214, 179, 106, 0.14)`;
+                  ? `rgba(229, 192, 123, ${0.32 + boost * 0.62})`
+                  : `rgba(214, 179, 106, 0.22)`;
                 ctx.beginPath();
                 ctx.roundRect(x, tr.y - 1.1, len, 2.2, 1.5);
                 ctx.fill();
