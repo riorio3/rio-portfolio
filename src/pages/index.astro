@@ -1,6 +1,6 @@
 ---
 const title = 'Rio Zelaya';
-const description = 'Rio Zelaya — ComplaintSignal, PatentRadar, and experiments in the lab.';
+const description = 'Rio Zelaya — ComplaintSignal, PatentRadar, AETHERIA, and experiments in the lab.';
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const ogImageURL = new URL('/og-default.png', Astro.site).href;
 ---
@@ -322,8 +322,8 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
 
     .shipped-grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 20px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
     }
 
     .flagship-card {
@@ -998,9 +998,21 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
     }
 
     /* Responsive */
+    @media (max-width: 1024px) {
+      .shipped-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .shipped-grid > .flagship-card:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+      }
+    }
+
     @media (max-width: 900px) {
       .shipped-grid {
         grid-template-columns: 1fr;
+      }
+      .shipped-grid > .flagship-card:last-child:nth-child(odd) {
+        grid-column: auto;
       }
       .lab-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1102,7 +1114,7 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
     <section class="shipped-section" id="shipped">
       <div class="section-header">
         <span class="section-label"><span class="live-dot"></span>Shipped</span>
-        <span class="section-count">02 LIVE</span>
+        <span class="section-count">03 LIVE</span>
       </div>
 
       <div class="shipped-grid">
@@ -1134,8 +1146,8 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
         <a href="https://patentradar.app/" target="_blank" rel="noopener noreferrer" class="flagship-card" id="cardPatent">
           <div class="viz-stage">
             <div class="viz-hud-top">
-              <span class="hud-tag">NASA PATENT ORBITAL</span>
-              <span class="hud-readout" id="prReadout">LOCKED: ARC-18421 · PROPULSION</span>
+              <span class="hud-tag">NASA ORBITAL</span>
+              <span class="hud-readout" id="prReadout">ARC-18421 · PROPULSION</span>
             </div>
             <canvas id="patentCanvas"></canvas>
           </div>
@@ -1150,6 +1162,30 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
             <div class="flagship-meta">
               <span class="meta-chip">patentradar.app</span>
               <span class="meta-chip">600+ NASA patents</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- 3. AETHERIA -->
+        <a href="https://riorio3.github.io/aetheria/" target="_blank" rel="noopener noreferrer" class="flagship-card" id="cardAetheria">
+          <div class="viz-stage">
+            <div class="viz-hud-top">
+              <span class="hud-tag">AUDIO-VISUAL</span>
+              <span class="hud-readout" id="aeReadout">VORTEX × LISSAJOUS</span>
+            </div>
+            <canvas id="aetheriaCanvas"></canvas>
+          </div>
+          <div class="flagship-body">
+            <div class="flagship-title-row">
+              <h2 class="flagship-title">AETHERIA</h2>
+              <span class="arrow-pill" aria-hidden="true">↗</span>
+            </div>
+            <p class="flagship-desc">
+              Real-time WebGL2 audio-visual canvas with 16 visual worlds, live dual-world blending, and Liquid Glass controls.
+            </p>
+            <div class="flagship-meta">
+              <span class="meta-chip">16 worlds</span>
+              <span class="meta-chip">WebGL2 · Audio</span>
             </div>
           </div>
         </a>
@@ -2652,6 +2688,310 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
         ctx.textAlign = flipLeft ? 'right' : 'left';
         ctx.fillText(node.id, flipLeft ? np.x - 9 : np.x + 9, np.y + 3);
       }, 'patentCanvas');
+
+      loop.start();
+      document.addEventListener('visibilitychange', () => { if (!document.hidden) { lastCycle = 0; resize(); loop.resync(); } });
+      window.addEventListener('pageshow', () => { lastCycle = 0; resize(); loop.resync(); });
+    })();
+
+    // =========================================================================
+    // 4B. AETHERIA INTERACTIVE HARMONIC PRISM & DUAL-WORLD LISSAJOUS ENGINE
+    // =========================================================================
+    (function initAetheriaCanvas() {
+      const canvas = document.getElementById('aetheriaCanvas');
+      const readout = document.getElementById('aeReadout');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      let w = 0, h = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const presets = [
+        { label: 'VORTEX × LISSAJOUS', short: 'VORTEX × LASER', fx: 3, fy: 2, phase: 0.45 },
+        { label: 'PEARLS × STARLIGHT', short: 'PEARLS × STARS', fx: 4, fy: 3, phase: 1.15 },
+        { label: 'CATHEDRAL × MARBLE', short: '3D × MARBLE', fx: 5, fy: 4, phase: 0.78 },
+        { label: 'MANDALA × CYMATICS', short: 'MANDALA × WAVE', fx: 5, fy: 3, phase: 1.42 }
+      ];
+
+      const starMotes = Array.from({ length: 18 }, (_, i) => ({
+        angle: (i / 18) * Math.PI * 2,
+        ringFrac: 0.72 + (i % 4) * 0.12,
+        speed: (i % 2 === 0 ? 1 : -1) * (0.14 + (i % 3) * 0.08),
+        size: 1.0 + (i % 3) * 0.55,
+        phase: i * 1.1,
+        hue: i % 3 === 0 ? 'cyan' : (i % 3 === 1 ? 'violet' : 'gold')
+      }));
+
+      let activeIdx = 0;
+      let curFx = presets[0].fx;
+      let curFy = presets[0].fy;
+      let curPhase = presets[0].phase;
+      let simTime = 0;
+      let lastCycle = 0;
+      let hoverActive = false;
+      let targetPx = 0, targetPy = 0, px = 0, py = 0;
+      let isVisible = true;
+
+      if (typeof IntersectionObserver === 'function') {
+        new IntersectionObserver((entries) => {
+          isVisible = entries[0] ? entries[0].isIntersecting : true;
+        }, { rootMargin: '120px' }).observe(canvas);
+      }
+
+      function formatPresetReadout(p) {
+        return w > 0 && w < 380 ? p.short : p.label;
+      }
+
+      canvas.addEventListener('pointermove', (e) => {
+        const rect = canvas.getBoundingClientRect();
+        if (!(rect.width > 0 && rect.height > 0)) return;
+        const nx = Math.max(-1, Math.min(1, ((e.clientX - rect.left) / rect.width) * 2 - 1));
+        const ny = Math.max(-1, Math.min(1, ((e.clientY - rect.top) / rect.height) * 2 - 1));
+        targetPx = nx;
+        targetPy = ny;
+        hoverActive = true;
+        if (readout) {
+          const blendPct = Math.round(((nx + 1) * 0.5) * 100);
+          const p = presets[activeIdx];
+          readout.textContent = w < 380
+            ? `BLEND ${blendPct}% · ${p.fx}:${p.fy}`
+            : `BLEND ${blendPct}% · HARMONIC ${p.fx}:${p.fy}`;
+        }
+      }, { passive: true });
+
+      function resetHover() {
+        hoverActive = false;
+        targetPx = 0;
+        targetPy = 0;
+        if (readout) readout.textContent = formatPresetReadout(presets[activeIdx]);
+      }
+      canvas.addEventListener('pointerleave', resetHover);
+      canvas.addEventListener('pointercancel', resetHover);
+
+      function resize() {
+        const rect = canvas.getBoundingClientRect();
+        if (!(rect.width > 0 && rect.height > 0)) return;
+        w = rect.width;
+        h = rect.height;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.max(1, Math.round(w * dpr));
+        canvas.height = Math.max(1, Math.round(h * dpr));
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        if (!hoverActive && readout) readout.textContent = formatPresetReadout(presets[activeIdx]);
+      }
+
+      observeCanvasSize(canvas.parentElement || canvas, resize);
+      resize();
+
+      const loop = createSafeLoop((now, dt) => {
+        if (!isVisible) return;
+        if (!(w > 40 && h > 40)) { resize(); if (!(w > 40 && h > 40)) return; }
+        const motion = getMotionScale();
+        const effDt = dt * motion;
+        simTime += effDt;
+        const t = simTime;
+
+        if (lastCycle === 0) lastCycle = now;
+        if (now - lastCycle > 3400) {
+          lastCycle = now;
+          activeIdx = (activeIdx + 1) % presets.length;
+          if (!hoverActive && readout) readout.textContent = formatPresetReadout(presets[activeIdx]);
+        }
+
+        const pTarget = presets[activeIdx];
+        const morphRate = 1 - Math.exp(-2.8 * dt);
+        curFx += (pTarget.fx - curFx) * morphRate;
+        curFy += (pTarget.fy - curFy) * morphRate;
+        curPhase += (pTarget.phase - curPhase) * morphRate;
+
+        const ptrRate = 1 - Math.exp(-6.5 * dt);
+        px += (targetPx - px) * ptrRate;
+        py += (targetPy - py) * ptrRate;
+
+        ctx.clearRect(0, 0, w, h);
+
+        const cx = w * 0.5 + px * 8;
+        const cy = h * 0.565 + py * 4;
+        const baseR = Math.max(24, Math.min(w, h) * 0.255);
+
+        // Organic simulated audio-pulse envelope (silky dual-harmonic swell)
+        const pulse = 0.5 + 0.32 * Math.sin(t * 2.15) + 0.18 * Math.sin(t * 4.3 + 0.9);
+        const swell = 1 + pulse * 0.055;
+
+        // 1. Prismatic radial optical aura behind emblem
+        const aura = ctx.createRadialGradient(cx, cy, baseR * 0.08, cx, cy, baseR * 1.55);
+        aura.addColorStop(0, `rgba(75, 232, 240, ${0.18 + pulse * 0.06})`);
+        aura.addColorStop(0.45, `rgba(167, 139, 250, ${0.11 + pulse * 0.04})`);
+        aura.addColorStop(0.78, 'rgba(229, 192, 123, 0.04)');
+        aura.addColorStop(1, 'rgba(10, 12, 19, 0)');
+        ctx.fillStyle = aura;
+        ctx.beginPath();
+        ctx.arc(cx, cy, baseR * 1.55, 0, Math.PI * 2);
+        ctx.fill();
+
+        // 2. Concentric Optical Lens Rings + 36 Delicate Radial Audio-Harmonic Filaments
+        const lensR = baseR * 1.06 * swell;
+        ctx.save();
+        ctx.translate(cx, cy);
+
+        // Outer subtle dashed optical compass ring
+        ctx.save();
+        ctx.rotate(t * 0.14 + px * 0.25);
+        ctx.beginPath();
+        ctx.arc(0, 0, lensR * 1.15, 0, Math.PI * 2);
+        ctx.strokeStyle = 'rgba(167, 139, 250, 0.16)';
+        ctx.lineWidth = 0.9;
+        ctx.setLineDash([4, 7]);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.restore();
+
+        // Primary optical ring + prismatic sweep arc
+        ctx.beginPath();
+        ctx.arc(0, 0, lensR, 0, Math.PI * 2);
+        ctx.strokeStyle = 'rgba(75, 232, 240, 0.22)';
+        ctx.lineWidth = 1;
+        ctx.stroke();
+
+        const sweep = (t * 0.95) % (Math.PI * 2);
+        ctx.beginPath();
+        ctx.arc(0, 0, lensR, sweep, sweep + 0.95);
+        ctx.strokeStyle = 'rgba(75, 232, 240, 0.68)';
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(0, 0, lensR, sweep + Math.PI, sweep + Math.PI + 0.78);
+        ctx.strokeStyle = 'rgba(192, 132, 252, 0.58)';
+        ctx.lineWidth = 1.4;
+        ctx.stroke();
+
+        // 36 silky harmonic frequency rays pulsing gently along the optical halo
+        const rays = 36;
+        for (let i = 0; i < rays; i++) {
+          const a = (i / rays) * Math.PI * 2 - t * 0.1;
+          const wave =
+            0.5 +
+            0.3 * Math.sin(i * 0.7 + t * 2.8) +
+            0.2 * Math.cos(i * 1.35 - t * 3.9);
+          const len = baseR * 0.045 + Math.max(0, wave) * baseR * (hoverActive ? 0.14 : 0.105);
+          const r0 = lensR + 2.5;
+          const r1 = r0 + len;
+          ctx.beginPath();
+          ctx.moveTo(Math.cos(a) * r0, Math.sin(a) * r0);
+          ctx.lineTo(Math.cos(a) * r1, Math.sin(a) * r1);
+          ctx.strokeStyle = i % 2 === 0
+            ? `rgba(75, 232, 240, ${0.18 + wave * 0.42})`
+            : `rgba(167, 139, 250, ${0.18 + wave * 0.38})`;
+          ctx.lineWidth = 1.1;
+          ctx.lineCap = 'round';
+          ctx.stroke();
+        }
+
+        // 3. Signature Luminous Laser Lissajous Harmonic Ribbon (dual-world blend)
+        const samples = 150;
+        const rx = baseR * 0.86 * swell;
+        const ry = baseR * 0.68 * swell;
+        const phaseShift = curPhase + t * 0.58 + px * 0.85;
+        const twist = py * 0.42;
+
+        const pts = [];
+        for (let i = 0; i <= samples; i++) {
+          const u = (i / samples) * Math.PI * 2;
+          const lx = Math.sin(curFx * u + phaseShift) * rx;
+          const ly = Math.sin(curFy * u + twist) * ry;
+          // Gentle 3D parallax tilt on cursor hover
+          const tiltX = lx * Math.cos(px * 0.25) - ly * Math.sin(px * 0.14);
+          const tiltY = lx * Math.sin(py * 0.14) + ly * Math.cos(py * 0.22);
+          pts.push({ x: tiltX, y: tiltY });
+        }
+
+        const ribbonGrad = ctx.createLinearGradient(-rx, -ry, rx, ry);
+        ribbonGrad.addColorStop(0, '#4be8f0');
+        ribbonGrad.addColorStop(0.5, '#a78bfa');
+        ribbonGrad.addColorStop(1, '#e5c07b');
+
+        // Pass 1: Soft outer neon phosphor bloom
+        ctx.beginPath();
+        pts.forEach((p, idx) => (idx === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)));
+        ctx.strokeStyle = 'rgba(75, 232, 240, 0.20)';
+        ctx.lineWidth = 6.5;
+        ctx.lineJoin = 'round';
+        ctx.stroke();
+
+        // Pass 2: Saturated cyan -> violet -> gold optical ribbon
+        ctx.beginPath();
+        pts.forEach((p, idx) => (idx === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)));
+        ctx.strokeStyle = ribbonGrad;
+        ctx.lineWidth = 2.0;
+        ctx.stroke();
+
+        // Pass 3: White-hot pinpoint laser core
+        ctx.beginPath();
+        pts.forEach((p, idx) => (idx === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)));
+        ctx.strokeStyle = 'rgba(240, 252, 255, 0.62)';
+        ctx.lineWidth = 0.8;
+        ctx.stroke();
+
+        // 4. Central Faceted Liquid-Glass Optical Prism Medallion (AETHERIA Mark)
+        const pr = baseR * (0.23 + pulse * 0.025);
+        ctx.save();
+        ctx.rotate(Math.sin(t * 0.55) * 0.12 + px * 0.2);
+
+        // Faceted outer diamond shell
+        ctx.beginPath();
+        ctx.moveTo(0, -pr * 1.18);
+        ctx.lineTo(pr * 0.92, 0);
+        ctx.lineTo(0, pr * 1.18);
+        ctx.lineTo(-pr * 0.92, 0);
+        ctx.closePath();
+        const prismFill = ctx.createLinearGradient(-pr, -pr, pr, pr);
+        prismFill.addColorStop(0, 'rgba(75, 232, 240, 0.28)');
+        prismFill.addColorStop(0.5, 'rgba(18, 22, 38, 0.82)');
+        prismFill.addColorStop(1, 'rgba(167, 139, 250, 0.34)');
+        ctx.fillStyle = prismFill;
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(224, 248, 255, 0.86)';
+        ctx.lineWidth = 1.25;
+        ctx.stroke();
+
+        // Inner refraction facet cross-lines
+        ctx.beginPath();
+        ctx.moveTo(0, -pr * 1.18);
+        ctx.lineTo(0, pr * 1.18);
+        ctx.moveTo(-pr * 0.92, 0);
+        ctx.lineTo(pr * 0.92, 0);
+        ctx.strokeStyle = 'rgba(229, 192, 123, 0.42)';
+        ctx.lineWidth = 0.75;
+        ctx.stroke();
+
+        // Luminous pearl starlight core
+        ctx.beginPath();
+        ctx.arc(0, 0, Math.max(2.2, pr * 0.22), 0, Math.PI * 2);
+        ctx.fillStyle = '#ffffff';
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(0, 0, Math.max(5.5, pr * 0.46), 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(75, 232, 240, 0.34)';
+        ctx.fill();
+        ctx.restore();
+
+        // 5. Orbiting Starlight Swarm Motes
+        for (const m of starMotes) {
+          m.angle += m.speed * effDt;
+          const mr = baseR * m.ringFrac * (0.98 + 0.04 * Math.sin(t * 1.7 + m.phase));
+          const mx = Math.cos(m.angle) * mr * 1.15;
+          const my = Math.sin(m.angle) * mr * 0.86;
+          const alpha = 0.32 + 0.55 * ((Math.sin(t * 2.4 + m.phase) + 1) * 0.5);
+          ctx.beginPath();
+          ctx.arc(mx, my, m.size, 0, Math.PI * 2);
+          ctx.fillStyle = m.hue === 'cyan'
+            ? `rgba(75, 232, 240, ${alpha})`
+            : (m.hue === 'violet' ? `rgba(192, 132, 252, ${alpha})` : `rgba(229, 192, 123, ${alpha})`);
+          ctx.fill();
+        }
+
+        ctx.restore();
+      }, 'aetheriaCanvas');
 
       loop.start();
       document.addEventListener('visibilitychange', () => { if (!document.hidden) { lastCycle = 0; resize(); loop.resync(); } });
