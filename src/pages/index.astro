@@ -73,14 +73,15 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
       font-family: var(--font-sans);
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
+      overflow-x: clip;
     }
 
     body {
       min-height: 100vh;
       background-color: var(--bg);
       background-image:
-        radial-gradient(ellipse 75% 42% at 50% 0%, rgba(214, 179, 106, 0.13) 0%, rgba(52, 211, 153, 0.06) 40%, transparent 74%);
-      overflow-x: hidden;
+        radial-gradient(ellipse 68% 280px at 50% 280px, rgba(214, 179, 106, 0.10) 0%, rgba(52, 211, 153, 0.045) 46%, transparent 76%);
+      overflow-x: clip;
       position: relative;
     }
 
@@ -91,6 +92,7 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
       pointer-events: none;
       z-index: 60;
       opacity: 0.028;
+      background-size: 200px 200px;
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
 
@@ -114,8 +116,8 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
       z-index: 40;
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      background: rgba(11, 12, 16, 0.82);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+      background: rgba(11, 12, 16, 0.86);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
     }
 
     .topbar-inner {
@@ -204,11 +206,33 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
 
     .hero-canvas-wrap {
       position: absolute;
-      inset: -28px -10vw -24px -10vw;
+      top: 0;
+      bottom: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(1400px, 100vw);
       pointer-events: none;
       overflow: hidden;
-      mask-image: radial-gradient(ellipse 80% 82% at 50% 50%, #000 46%, transparent 98%);
-      -webkit-mask-image: radial-gradient(ellipse 80% 82% at 50% 50%, #000 46%, transparent 98%);
+      mask-image:
+        linear-gradient(to bottom, transparent 0%, #000 18%, #000 84%, transparent 100%),
+        radial-gradient(ellipse 80% 82% at 50% 50%, #000 46%, transparent 98%);
+      mask-composite: intersect;
+      -webkit-mask-image:
+        linear-gradient(to bottom, transparent 0%, #000 18%, #000 84%, transparent 100%),
+        radial-gradient(ellipse 80% 82% at 50% 50%, #000 46%, transparent 98%);
+      -webkit-mask-composite: source-in;
+    }
+
+    .hero-canvas-wrap::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 54px;
+      background: linear-gradient(to bottom, var(--bg) 0%, transparent 100%);
+      pointer-events: none;
+      z-index: 2;
     }
 
     .hero-aura {
@@ -245,7 +269,7 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
       -webkit-text-fill-color: transparent;
       background-clip: text;
       user-select: none;
-      text-shadow: 0 14px 48px rgba(0, 0, 0, 0.72);
+      filter: drop-shadow(0 12px 28px rgba(0, 0, 0, 0.72));
     }
 
     .hero-morse-ticker {
@@ -385,6 +409,8 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
+      flex-wrap: nowrap;
       pointer-events: none;
       z-index: 2;
     }
@@ -400,6 +426,8 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
       padding: 4px 8px;
       border-radius: 6px;
       backdrop-filter: blur(6px);
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .hud-readout {
@@ -413,6 +441,10 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
       backdrop-filter: blur(6px);
       font-variant-numeric: tabular-nums;
       transition: border-color 0.2s ease;
+      white-space: nowrap;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .flagship-body {
@@ -653,14 +685,16 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
     .modal-backdrop {
       position: fixed;
       inset: 0;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
       z-index: 100;
-      background: rgba(4, 4, 7, 0.88);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
+      background: #06070a;
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 24px;
+      overflow: hidden;
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.28s ease;
@@ -669,6 +703,10 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
     .modal-backdrop.open {
       opacity: 1;
       pointer-events: auto;
+    }
+
+    .modal-backdrop:focus {
+      outline: none;
     }
 
     #modalStars {
@@ -716,6 +754,15 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
       color: var(--text);
       border-color: rgba(255, 255, 255, 0.3);
       background: rgba(255, 255, 255, 0.08);
+    }
+
+    .modal-close:focus {
+      outline: none;
+    }
+
+    .modal-close:focus-visible {
+      outline: 2px solid rgba(147, 197, 253, 0.85);
+      outline-offset: 2px;
     }
 
     .modal-kicker {
@@ -780,8 +827,24 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
         padding: 58px 0 42px;
         min-height: 260px;
       }
+      .hero-aura {
+        height: 140px;
+        filter: blur(30px);
+      }
       .viz-stage {
         height: 230px;
+      }
+      .viz-hud-top {
+        top: 12px;
+        left: 12px;
+        right: 12px;
+        gap: 6px;
+      }
+      .hud-tag,
+      .hud-readout {
+        font-size: 9px;
+        padding: 3px 6px;
+        letter-spacing: 0.04em;
       }
       .lab-grid {
         grid-template-columns: 1fr;
@@ -856,7 +919,7 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
           <div class="viz-stage">
             <div class="viz-hud-top">
               <span class="hud-tag">NASA PATENT ORBITAL</span>
-              <span class="hud-readout" id="prReadout">LOCKED: ARC-18421 · 600+ PATENTS</span>
+              <span class="hud-readout" id="prReadout">LOCKED: ARC-18421 · PROPULSION</span>
             </div>
             <canvas id="patentCanvas"></canvas>
           </div>
@@ -1068,7 +1131,7 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
   </div>
 
   <!-- Upgraded Coming Soon Modal -->
-  <div class="modal-backdrop" id="labModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-backdrop" id="labModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="modalTitle" tabindex="-1">
     <canvas id="modalStars" aria-hidden="true"></canvas>
     <button class="modal-close" id="modalClose" aria-label="Close modal">&times;</button>
     <div class="modal-content">
@@ -1082,6 +1145,107 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
 
   <script is:inline>
     // =========================================================================
+    // 0. SHARED CANVAS UTILITIES & UNFREEZEABLE ANIMATION LOOP ENGINE
+    // =========================================================================
+    const reducedMotionQuery = typeof window.matchMedia === 'function'
+      ? window.matchMedia('(prefers-reduced-motion: reduce)')
+      : null;
+
+    function getMotionScale() {
+      return reducedMotionQuery && reducedMotionQuery.matches ? 0.35 : 1;
+    }
+
+    function safeRoundRect(ctx, x, y, w, h, radii) {
+      if (!(w > 0 && h > 0)) return;
+      let tl, tr, br, bl;
+      if (Array.isArray(radii)) {
+        tl = radii[0] || 0;
+        tr = radii[1] ?? tl;
+        br = radii[2] ?? tl;
+        bl = radii[3] ?? tr;
+      } else {
+        tl = tr = br = bl = radii || 0;
+      }
+      const maxR = Math.min(w * 0.5, h * 0.5);
+      tl = Math.max(0, Math.min(tl, maxR));
+      tr = Math.max(0, Math.min(tr, maxR));
+      br = Math.max(0, Math.min(br, maxR));
+      bl = Math.max(0, Math.min(bl, maxR));
+
+      ctx.moveTo(x + tl, y);
+      ctx.lineTo(x + w - tr, y);
+      if (tr > 0) ctx.quadraticCurveTo(x + w, y, x + w, y + tr);
+      ctx.lineTo(x + w, y + h - br);
+      if (br > 0) ctx.quadraticCurveTo(x + w, y + h, x + w - br, y + h);
+      ctx.lineTo(x + bl, y + h);
+      if (bl > 0) ctx.quadraticCurveTo(x, y + h, x, y + h - bl);
+      ctx.lineTo(x, y + tl);
+      if (tl > 0) ctx.quadraticCurveTo(x, y, x + tl, y);
+      ctx.closePath();
+    }
+
+    function createSafeLoop(stepFn, label) {
+      let rafId = null;
+      let running = false;
+      let lastNow = 0;
+      let loggedError = false;
+
+      function frame(now) {
+        if (!running) return;
+        rafId = null;
+        const ts = Number.isFinite(now) ? now : performance.now();
+        const dt = lastNow > 0 ? Math.min(Math.max((ts - lastNow) / 1000, 0), 0.05) : 1 / 60;
+        lastNow = ts;
+
+        try {
+          stepFn(ts, dt);
+        } catch (err) {
+          if (!loggedError) {
+            loggedError = true;
+            console.warn(`[${label}] recovered from frame error:`, err);
+          }
+        }
+
+        if (running) {
+          rafId = requestAnimationFrame(frame);
+        }
+      }
+
+      return {
+        start() {
+          if (running) return;
+          running = true;
+          lastNow = 0;
+          rafId = requestAnimationFrame(frame);
+        },
+        stop() {
+          running = false;
+          if (rafId !== null) {
+            cancelAnimationFrame(rafId);
+            rafId = null;
+          }
+        },
+        resync() {
+          lastNow = 0;
+          if (running && rafId === null) {
+            rafId = requestAnimationFrame(frame);
+          }
+        }
+      };
+    }
+
+    function observeCanvasSize(el, onResize) {
+      window.addEventListener('resize', onResize, { passive: true });
+      if (typeof ResizeObserver === 'function' && el) {
+        const ro = new ResizeObserver(() => onResize());
+        ro.observe(el);
+      }
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => onResize()).catch(() => {});
+      }
+    }
+
+    // =========================================================================
     // 1. HERO: LIVING ROSETTA — PHARAOH HIEROGLYPHICS × MORSE CODE × BIOLOGY
     // =========================================================================
     (function initHeroField() {
@@ -1089,9 +1253,11 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
       const hero = document.getElementById('hero');
       const morseLamp = document.getElementById('morseLamp');
       const morseReadout = document.getElementById('morseReadout');
+      if (!canvas || !hero) return;
       const ctx = canvas.getContext('2d');
-      let w = 0, h = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+      if (!ctx) return;
 
+      let w = 0, h = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
       const pointer = { x: -9999, y: -9999, active: false };
       const pulses = [];
 
@@ -1117,23 +1283,13 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
         morseEvents.push({ on: false, dur: idx === 2 ? 700 : 380, code: item.code, idx });
       });
       let mCursor = 0;
-      let mNextAt = performance.now();
+      let mNextAt = 0;
 
-      function drawHieroglyph(type, x, y, s, alpha, isGold) {
-        ctx.save();
-        ctx.translate(x, y);
-        ctx.strokeStyle = isGold
-          ? `rgba(229, 192, 123, ${alpha})`
-          : `rgba(218, 206, 184, ${alpha})`;
-        ctx.fillStyle = ctx.strokeStyle;
-        ctx.lineWidth = isGold ? 1.25 : 0.95;
-        ctx.lineCap = 'round';
-        ctx.lineJoin = 'round';
-
+      function traceHieroglyph(type, s) {
         switch (type % 10) {
           case 0: // Ankh
             ctx.beginPath();
-            ctx.ellipse(0, -s * 0.45, s * 0.28, s * 0.36, 0, 0, Math.PI * 2);
+            ctx.ellipse(0, -s * 0.45, Math.max(0.5, s * 0.28), Math.max(0.5, s * 0.36), 0, 0, Math.PI * 2);
             ctx.moveTo(0, -s * 0.08);
             ctx.lineTo(0, s * 0.78);
             ctx.moveTo(-s * 0.45, s * 0.08);
@@ -1149,7 +1305,7 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
             ctx.quadraticCurveTo(0, s * 0.3, -s * 0.55, 0);
             ctx.stroke();
             ctx.beginPath();
-            ctx.arc(0, -s * 0.02, s * 0.16, 0, Math.PI * 2);
+            ctx.arc(0, -s * 0.02, Math.max(0.5, s * 0.16), 0, Math.PI * 2);
             ctx.fill();
             ctx.beginPath();
             ctx.moveTo(s * 0.05, s * 0.18);
@@ -1180,7 +1336,7 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
             ctx.closePath();
             ctx.stroke();
             ctx.beginPath();
-            ctx.arc(0, -s * 0.62, s * 0.16, 0, Math.PI * 2);
+            ctx.arc(0, -s * 0.62, Math.max(0.5, s * 0.16), 0, Math.PI * 2);
             ctx.stroke();
             break;
           case 4: // Water Ripples
@@ -1198,17 +1354,17 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
             break;
           case 5: // Shen Ring
             ctx.beginPath();
-            ctx.arc(0, -s * 0.08, s * 0.44, 0, Math.PI * 2);
+            ctx.arc(0, -s * 0.08, Math.max(0.5, s * 0.44), 0, Math.PI * 2);
             ctx.moveTo(-s * 0.52, s * 0.42);
             ctx.lineTo(s * 0.52, s * 0.42);
             ctx.stroke();
             ctx.beginPath();
-            ctx.arc(0, -s * 0.08, s * 0.12, 0, Math.PI * 2);
+            ctx.arc(0, -s * 0.08, Math.max(0.5, s * 0.12), 0, Math.PI * 2);
             ctx.fill();
             break;
           case 6: // Sacred Scarab
             ctx.beginPath();
-            ctx.ellipse(0, s * 0.05, s * 0.34, s * 0.48, 0, 0, Math.PI * 2);
+            ctx.ellipse(0, s * 0.05, Math.max(0.5, s * 0.34), Math.max(0.5, s * 0.48), 0, 0, Math.PI * 2);
             ctx.moveTo(0, -s * 0.42);
             ctx.lineTo(0, s * 0.52);
             ctx.moveTo(-s * 0.34, -s * 0.06);
@@ -1223,7 +1379,7 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
             ctx.lineTo(s * 0.3, s * 0.2);
             ctx.stroke();
             ctx.beginPath();
-            ctx.arc(0, -s * 0.62, s * 0.13, 0, Math.PI * 2);
+            ctx.arc(0, -s * 0.62, Math.max(0.5, s * 0.13), 0, Math.PI * 2);
             ctx.stroke();
             break;
           case 7: // Lotus
@@ -1240,7 +1396,7 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
             break;
           case 8: // Winged Sun Disk
             ctx.beginPath();
-            ctx.arc(0, 0, s * 0.2, 0, Math.PI * 2);
+            ctx.arc(0, 0, Math.max(0.5, s * 0.2), 0, Math.PI * 2);
             ctx.moveTo(-s * 0.22, -s * 0.04);
             ctx.quadraticCurveTo(-s * 0.55, -s * 0.28, -s * 0.78, -s * 0.08);
             ctx.quadraticCurveTo(-s * 0.52, s * 0.14, -s * 0.22, s * 0.08);
@@ -1251,12 +1407,12 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
             break;
           case 9: // Cartouche Tablet
             ctx.beginPath();
-            ctx.roundRect(-s * 0.3, -s * 0.62, s * 0.6, s * 1.12, s * 0.3);
+            safeRoundRect(ctx, -s * 0.3, -s * 0.62, s * 0.6, s * 1.12, s * 0.3);
             ctx.moveTo(-s * 0.42, s * 0.56);
             ctx.lineTo(s * 0.42, s * 0.56);
             ctx.stroke();
             ctx.beginPath();
-            ctx.arc(0, -s * 0.22, s * 0.08, 0, Math.PI * 2);
+            ctx.arc(0, -s * 0.22, Math.max(0.5, s * 0.08), 0, Math.PI * 2);
             ctx.fill();
             ctx.beginPath();
             ctx.moveTo(-s * 0.14, s * 0.12);
@@ -1264,32 +1420,58 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
             ctx.stroke();
             break;
         }
+      }
+
+      function drawHieroglyph(type, x, y, s, alpha, isGold, glowStrength) {
+        if (!(s > 0.5 && alpha > 0.005)) return;
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+
+        // Fast GPU-friendly outer bloom pass (avoids Safari shadowBlur stalls)
+        if (glowStrength > 0.25) {
+          ctx.strokeStyle = `rgba(229, 192, 123, ${Math.min(0.32, glowStrength * 0.28)})`;
+          ctx.fillStyle = ctx.strokeStyle;
+          ctx.lineWidth = 4.2 * glowStrength + 1.4;
+          traceHieroglyph(type, s);
+        }
+
+        ctx.strokeStyle = isGold
+          ? `rgba(229, 192, 123, ${alpha})`
+          : `rgba(218, 206, 184, ${alpha})`;
+        ctx.fillStyle = ctx.strokeStyle;
+        ctx.lineWidth = isGold ? 1.25 : 0.95;
+        traceHieroglyph(type, s);
         ctx.restore();
       }
 
       const glyphs = [];
       const cells = [];
       const morseTracks = [];
+      const MORSE_STREAM = '.-. .. ---   --.. . .-.. .- -.-- .-   ';
+      let morseCycleLen = 0;
+      for (let k = 0; k < MORSE_STREAM.length; k++) {
+        const ch = MORSE_STREAM[k];
+        morseCycleLen += ch === '-' ? 21 : (ch === '.' ? 10.5 : 12);
+      }
 
-      function resize() {
-        const rect = canvas.getBoundingClientRect();
-        w = rect.width;
-        h = rect.height;
-        canvas.width = w * dpr;
-        canvas.height = h * dpr;
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
+      function layoutGlyphs() {
         glyphs.length = 0;
-        const cols = Math.max(8, Math.floor(w / 108));
+        const cols = Math.max(6, Math.floor(w / 108));
         const rows = 4;
+        const rx = Math.max(1, w * 0.24);
+        const ry = Math.max(1, h * 0.32);
+        const padTop = h * 0.16;
+        const usableH = h * 0.68;
         for (let c = 0; c < cols; c++) {
           for (let r = 0; r < rows; r++) {
             const gx = ((c + 0.5) / cols) * w;
-            const gy = ((r + 0.5) / rows) * h;
-            const centerDist = Math.hypot((gx - w * 0.5) / (w * 0.24), (gy - h * 0.5) / (h * 0.32));
+            const gy = padTop + ((r + 0.5) / rows) * usableH;
+            const centerDist = Math.hypot((gx - w * 0.5) / rx, (gy - h * 0.5) / ry);
             glyphs.push({
               x: gx + ((r % 2) * 18 - 9),
-              y: gy + ((c % 2) * 12 - 6),
+              y: gy + ((c % 2) * 10 - 5),
               type: (c * 3 + r * 7) % 10,
               size: 11 + ((c + r) % 3) * 2.5,
               baseAlpha: centerDist < 1 ? 0.1 : 0.2,
@@ -1298,59 +1480,128 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
             });
           }
         }
+      }
 
+      function initCells() {
         cells.length = 0;
         for (let i = 0; i < 26; i++) {
           cells.push({
             x: Math.random() * w,
             y: Math.random() * h,
-            vx: (Math.random() - 0.5) * 0.24,
-            vy: (Math.random() - 0.5) * 0.18,
+            vx: (Math.random() - 0.5) * 14.4,
+            vy: (Math.random() - 0.5) * 10.8,
             r: 4 + Math.random() * 9,
             phase: Math.random() * Math.PI * 2,
             hue: i % 3 === 0 ? 'gold' : 'bio'
           });
         }
+      }
 
-        morseTracks.length = 0;
-        const stream = '.-. .. ---   --.. . .-.. .- -.-- .-   ';
+      function updateMorseTracks() {
         const trackY = [h * 0.22, h * 0.5, h * 0.78];
+        if (morseTracks.length === 3) {
+          for (let idx = 0; idx < 3; idx++) morseTracks[idx].y = trackY[idx];
+          return;
+        }
+        morseTracks.length = 0;
         trackY.forEach((y, idx) => {
           morseTracks.push({
             y,
             offset: idx * 240,
-            speed: idx === 1 ? 0.42 : (idx === 0 ? 0.28 : -0.32),
-            stream
+            speed: idx === 1 ? 25.2 : (idx === 0 ? 16.8 : -19.2),
+            stream: MORSE_STREAM
           });
         });
       }
 
+      function resize() {
+        const rect = canvas.getBoundingClientRect();
+        const nextW = rect.width;
+        const nextH = rect.height;
+        const nextDpr = Math.min(window.devicePixelRatio || 1, 2);
+        if (!(nextW > 0 && nextH > 0)) return;
+
+        const sameDims = Math.abs(nextW - w) < 1 && Math.abs(nextH - h) < 1 && nextDpr === dpr;
+        if (sameDims && glyphs.length > 0) return;
+
+        const prevW = w;
+        const prevH = h;
+        w = nextW;
+        h = nextH;
+        dpr = nextDpr;
+
+        canvas.width = Math.max(1, Math.round(w * dpr));
+        canvas.height = Math.max(1, Math.round(h * dpr));
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        layoutGlyphs();
+        if (cells.length === 0) {
+          initCells();
+        } else if (prevW > 0 && prevH > 0) {
+          const sx = w / prevW;
+          const sy = h / prevH;
+          for (const c of cells) {
+            c.x *= sx;
+            c.y *= sy;
+          }
+        }
+        updateMorseTracks();
+      }
+
       hero.addEventListener('pointermove', (e) => {
         const rect = canvas.getBoundingClientRect();
+        if (!(rect.width > 0 && rect.height > 0)) return;
         pointer.x = e.clientX - rect.left;
         pointer.y = e.clientY - rect.top;
         pointer.active = true;
-      });
+      }, { passive: true });
       hero.addEventListener('pointerleave', () => { pointer.active = false; });
+      hero.addEventListener('pointercancel', () => { pointer.active = false; });
+      hero.addEventListener('pointerup', (e) => {
+        if (e.pointerType && e.pointerType !== 'mouse') pointer.active = false;
+      });
       hero.addEventListener('click', (e) => {
         const rect = canvas.getBoundingClientRect();
-        pulses.push({ x: e.clientX - rect.left, y: e.clientY - rect.top, t0: performance.now() });
+        if (!(rect.width > 0 && rect.height > 0)) return;
+        // t0 is stamped lazily inside tick(now) using rAF's clock so age is NEVER negative
+        pulses.push({ x: e.clientX - rect.left, y: e.clientY - rect.top, t0: null });
         if (pulses.length > 4) pulses.shift();
       });
 
-      window.addEventListener('resize', resize);
+      observeCanvasSize(hero, resize);
       resize();
 
-      function tick(now) {
-        const t = now * 0.001;
+      let simTime = 0;
+
+      const loop = createSafeLoop((now, dt) => {
+        if (!(w > 0 && h > 0)) {
+          resize();
+          if (!(w > 0 && h > 0)) return;
+        }
+
+        const motion = getMotionScale();
+        const effDt = dt * motion;
+        simTime += effDt;
+        const t = simTime;
+
         ctx.clearRect(0, 0, w, h);
 
-        if (now >= mNextAt) {
-          const ev = morseEvents[mCursor];
-          morseLamp.classList.toggle('lit', ev.on);
-          morseReadout.textContent = ev.code;
-          mNextAt = now + ev.dur;
-          mCursor = (mCursor + 1) % morseEvents.length;
+        // Stamp newly clicked pulses on rAF's exact monotonic clock
+        for (const p of pulses) {
+          if (p.t0 === null) p.t0 = now;
+        }
+
+        if (morseLamp && morseReadout) {
+          if (mNextAt === 0 || now - mNextAt > 2000) {
+            mNextAt = now;
+          }
+          if (now >= mNextAt) {
+            const ev = morseEvents[mCursor];
+            morseLamp.classList.toggle('lit', ev.on);
+            morseReadout.textContent = ev.code;
+            mNextAt = now + ev.dur;
+            mCursor = (mCursor + 1) % morseEvents.length;
+          }
         }
 
         while (pulses.length && now - pulses[0].t0 > 1900) pulses.shift();
@@ -1408,11 +1659,11 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
           const a = strandA[i];
           const b = strandB[i];
           ctx.beginPath();
-          ctx.arc(a.x, a.y, 1.5 + (a.z + 1) * 0.7, 0, Math.PI * 2);
+          ctx.arc(a.x, a.y, Math.max(0.5, 1.5 + (a.z + 1) * 0.7), 0, Math.PI * 2);
           ctx.fillStyle = `rgba(110, 231, 183, ${0.18 + (a.z + 1) * 0.18})`;
           ctx.fill();
           ctx.beginPath();
-          ctx.arc(b.x, b.y, 1.5 + (b.z + 1) * 0.7, 0, Math.PI * 2);
+          ctx.arc(b.x, b.y, Math.max(0.5, 1.5 + (b.z + 1) * 0.7), 0, Math.PI * 2);
           ctx.fillStyle = `rgba(229, 192, 123, ${0.18 + (b.z + 1) * 0.18})`;
           ctx.fill();
         }
@@ -1420,8 +1671,8 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
         // B. Living Cells & Filaments
         for (let i = 0; i < cells.length; i++) {
           const c = cells[i];
-          c.x += c.vx;
-          c.y += c.vy;
+          c.x += c.vx * effDt;
+          c.y += c.vy * effDt;
           if (c.x < -30) c.x = w + 30;
           if (c.x > w + 30) c.x = -30;
           if (c.y < -30) c.y = h + 30;
@@ -1432,8 +1683,9 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
             const d = Math.hypot(c.x - pointer.x, c.y - pointer.y);
             if (d < 160) {
               excite = 1 - d / 160;
-              c.x += (pointer.x - c.x) * 0.004 * excite;
-              c.y += (pointer.y - c.y) * 0.004 * excite;
+              const pull = Math.min(0.25, 0.24 * effDt * excite);
+              c.x += (pointer.x - c.x) * pull;
+              c.y += (pointer.y - c.y) * pull;
             }
           }
 
@@ -1451,7 +1703,7 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
             }
           }
 
-          const pulseR = c.r + Math.sin(t * 1.6 + c.phase) * 1.4 + excite * 3;
+          const pulseR = Math.max(1.5, c.r + Math.sin(t * 1.6 + c.phase) * 1.4 + excite * 3);
           ctx.beginPath();
           ctx.arc(c.x, c.y, pulseR, 0, Math.PI * 2);
           ctx.strokeStyle = c.hue === 'gold'
@@ -1468,26 +1720,29 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
           ctx.fill();
         }
 
-        // C. Morse Streams
+        // C. Morse Streams (exact cycle length + seamless bidirectional modulo)
         for (const tr of morseTracks) {
-          tr.offset += tr.speed;
-          let x = (tr.offset % 420) - 420;
+          tr.offset += tr.speed * effDt;
+          const mod = ((tr.offset % morseCycleLen) + morseCycleLen) % morseCycleLen;
+          let x = mod - morseCycleLen;
           while (x < w + 60) {
             for (let k = 0; k < tr.stream.length; k++) {
               const ch = tr.stream[k];
               if (ch === '.' || ch === '-') {
                 const len = ch === '-' ? 14 : 3.5;
-                let boost = 0;
-                if (pointer.active) {
-                  const d = Math.hypot(x - pointer.x, tr.y - pointer.y);
-                  if (d < 150) boost = 1 - d / 150;
+                if (x + len > -20 && x < w + 20) {
+                  let boost = 0;
+                  if (pointer.active) {
+                    const d = Math.hypot(x - pointer.x, tr.y - pointer.y);
+                    if (d < 150) boost = 1 - d / 150;
+                  }
+                  ctx.fillStyle = boost > 0.2
+                    ? `rgba(229, 192, 123, ${0.32 + boost * 0.62})`
+                    : `rgba(214, 179, 106, 0.22)`;
+                  ctx.beginPath();
+                  safeRoundRect(ctx, x, tr.y - 1.1, len, 2.2, 1.1);
+                  ctx.fill();
                 }
-                ctx.fillStyle = boost > 0.2
-                  ? `rgba(229, 192, 123, ${0.32 + boost * 0.62})`
-                  : `rgba(214, 179, 106, 0.22)`;
-                ctx.beginPath();
-                ctx.roundRect(x, tr.y - 1.1, len, 2.2, 1.5);
-                ctx.fill();
                 x += len + 7;
               } else {
                 x += 12;
@@ -1497,6 +1752,7 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
         }
 
         // D. Pharaoh Hieroglyphs
+        const glowLerp = 1 - Math.exp(-8.5 * dt);
         for (const g of glyphs) {
           let targetGlow = 0;
           if (pointer.active) {
@@ -1504,7 +1760,7 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
             if (d < 175) targetGlow = Math.pow(1 - d / 175, 1.5);
           }
           for (const p of pulses) {
-            const age = (now - p.t0) / 1000;
+            const age = Math.max(0, (now - p.t0) / 1000);
             const ringR = age * 380;
             const d = Math.hypot(g.x - p.x, g.y - p.y);
             const band = Math.abs(d - ringR);
@@ -1512,39 +1768,45 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
               targetGlow = Math.max(targetGlow, (1 - band / 60) * Math.max(0, 1 - age / 1.9));
             }
           }
-          g.glow += (targetGlow - g.glow) * 0.14;
+          g.glow += (targetGlow - g.glow) * glowLerp;
 
           const breath = Math.sin(t * 0.9 + g.phase) * 0.03;
-          const alpha = Math.min(0.95, g.baseAlpha + breath + g.glow * 0.76);
+          const alpha = Math.min(0.95, Math.max(0.05, g.baseAlpha + breath + g.glow * 0.76));
           const isGold = g.glow > 0.18;
-
-          if (g.glow > 0.25) {
-            ctx.save();
-            ctx.shadowColor = 'rgba(229, 192, 123, 0.75)';
-            ctx.shadowBlur = 14 * g.glow;
-            drawHieroglyph(g.type, g.x, g.y, g.size + g.glow * 2.5, alpha, true);
-            ctx.restore();
-          } else {
-            drawHieroglyph(g.type, g.x, g.y, g.size, alpha, isGold);
-          }
+          drawHieroglyph(g.type, g.x, g.y, g.size + (g.glow > 0.25 ? g.glow * 2.5 : 0), alpha, isGold, g.glow);
         }
 
+        // E. Click Pulse Rings (strictly guarded positive radius)
         for (const p of pulses) {
-          const age = (now - p.t0) / 1000;
+          const age = Math.max(0, (now - p.t0) / 1000);
           const ringR = age * 380;
           const a = Math.max(0, 1 - age / 1.9) * 0.35;
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, ringR, 0, Math.PI * 2);
-          ctx.strokeStyle = `rgba(229, 192, 123, ${a})`;
-          ctx.lineWidth = 1.2;
-          ctx.setLineDash([6, 6]);
-          ctx.stroke();
-          ctx.setLineDash([]);
+          if (ringR > 0.5 && a > 0.005) {
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, ringR, 0, Math.PI * 2);
+            ctx.strokeStyle = `rgba(229, 192, 123, ${a})`;
+            ctx.lineWidth = 1.2;
+            ctx.setLineDash([6, 6]);
+            ctx.stroke();
+            ctx.setLineDash([]);
+          }
         }
+      }, 'heroField');
 
-        requestAnimationFrame(tick);
-      }
-      requestAnimationFrame(tick);
+      loop.start();
+
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) {
+          mNextAt = 0;
+          resize();
+          loop.resync();
+        }
+      });
+      window.addEventListener('pageshow', () => {
+        mNextAt = 0;
+        resize();
+        loop.resync();
+      });
     })();
 
     // =========================================================================
@@ -1553,7 +1815,10 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
     (function initComplaintChart() {
       const canvas = document.getElementById('complaintCanvas');
       const readout = document.getElementById('csReadout');
+      if (!canvas) return;
       const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
       let w = 0, h = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
 
       const data = [
@@ -1580,41 +1845,62 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
       let hoverIdx = -1;
       let sweepPhase = 0;
 
+      function getDefaultReadout() {
+        return w > 0 && w < 420 ? '21,480 COMPLAINTS' : '21,480 COMPLAINTS · HOVER CHART';
+      }
+
       function resize() {
         const rect = canvas.getBoundingClientRect();
+        if (!(rect.width > 0 && rect.height > 0)) return;
         w = rect.width;
         h = rect.height;
-        canvas.width = w * dpr;
-        canvas.height = h * dpr;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.max(1, Math.round(w * dpr));
+        canvas.height = Math.max(1, Math.round(h * dpr));
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        if (hoverIdx < 0 && readout) readout.textContent = getDefaultReadout();
       }
 
       canvas.addEventListener('pointermove', (e) => {
         const rect = canvas.getBoundingClientRect();
-        const mx = e.clientX - rect.left;
         const padL = 24, padR = 24;
-        const usable = w - padL - padR;
-        const t = Math.max(0, Math.min(1, (mx - padL) / usable));
-        hoverIdx = Math.round(t * (data.length - 1));
+        const usable = rect.width - padL - padR;
+        if (!(usable > 0)) return;
+        const mx = e.clientX - rect.left;
+        const frac = Math.max(0, Math.min(1, (mx - padL) / usable));
+        hoverIdx = Math.max(0, Math.min(data.length - 1, Math.round(frac * (data.length - 1))));
         const d = data[hoverIdx];
-        readout.textContent = `${d.label} · ${d.complaints.toLocaleString()} COMPLAINTS · BTC $${d.btc.toFixed(1)}K`;
-      });
+        if (d && readout) {
+          readout.textContent = w < 420
+            ? `${d.label} · ${d.complaints.toLocaleString()} · $${d.btc.toFixed(0)}K`
+            : `${d.label} · ${d.complaints.toLocaleString()} COMPLAINTS · BTC $${d.btc.toFixed(1)}K`;
+        }
+      }, { passive: true });
 
-      canvas.addEventListener('pointerleave', () => {
+      function resetHover() {
         hoverIdx = -1;
-        readout.textContent = '21,480 COMPLAINTS · HOVER CHART';
-      });
+        if (readout) readout.textContent = getDefaultReadout();
+      }
+      canvas.addEventListener('pointerleave', resetHover);
+      canvas.addEventListener('pointercancel', resetHover);
 
-      window.addEventListener('resize', resize);
+      observeCanvasSize(canvas.parentElement || canvas, resize);
       resize();
 
-      function draw(t) {
-        sweepPhase = (t * 0.0005) % 1;
+      const loop = createSafeLoop((now, dt) => {
+        if (!(w > 60 && h > 90)) {
+          resize();
+          if (!(w > 60 && h > 90)) return;
+        }
+
+        sweepPhase = (sweepPhase + dt * 0.5 * getMotionScale()) % 1;
         ctx.clearRect(0, 0, w, h);
 
         const padL = 24, padR = 24, padT = 56, padB = 28;
         const chartW = w - padL - padR;
         const chartH = h - padT - padB;
+        if (!(chartW > 0 && chartH > 0)) return;
+
         const stepX = chartW / (data.length - 1);
         const maxComp = 1650;
         const maxBtc = 122;
@@ -1629,11 +1915,11 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
           ctx.stroke();
         }
 
-        const barW = Math.max(6, Math.min(16, stepX * 0.42));
+        const barW = Math.max(4, Math.min(16, stepX * 0.42));
         for (let i = 0; i < data.length; i++) {
           const d = data[i];
           const x = padL + i * stepX;
-          const bh = (d.complaints / maxComp) * (chartH * 0.78);
+          const bh = Math.max(1, (d.complaints / maxComp) * (chartH * 0.78));
           const y = padT + chartH - bh;
           const isHover = i === hoverIdx;
           const isEvent = !!d.event;
@@ -1652,7 +1938,7 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
 
           ctx.fillStyle = grad;
           ctx.beginPath();
-          ctx.roundRect(x - barW / 2, y, barW, bh, [3, 3, 0, 0]);
+          safeRoundRect(ctx, x - barW / 2, y, barW, bh, [3, 3, 0, 0]);
           ctx.fill();
 
           if (d.event) {
@@ -1701,7 +1987,7 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
         ctx.lineWidth = 1.75;
         ctx.stroke();
 
-        const activeIdx = hoverIdx >= 0 ? hoverIdx : Math.floor(sweepPhase * (pts.length - 1));
+        const activeIdx = hoverIdx >= 0 ? hoverIdx : Math.floor(sweepPhase * pts.length) % pts.length;
         const ap = pts[activeIdx];
 
         if (hoverIdx >= 0) {
@@ -1722,10 +2008,13 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
         ctx.shadowBlur = 12;
         ctx.fill();
         ctx.shadowBlur = 0;
+      }, 'complaintCanvas');
 
-        requestAnimationFrame(draw);
-      }
-      requestAnimationFrame(draw);
+      loop.start();
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) { resize(); loop.resync(); }
+      });
+      window.addEventListener('pageshow', () => { resize(); loop.resync(); });
     })();
 
     // =========================================================================
@@ -1734,7 +2023,10 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
     (function initPatentRadar() {
       const canvas = document.getElementById('patentCanvas');
       const readout = document.getElementById('prReadout');
+      if (!canvas) return;
       const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
       let w = 0, h = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
 
       const phi = (1 + Math.sqrt(5)) / 2;
@@ -1770,72 +2062,102 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
       let tiltX = 0, tiltY = 0;
       let rotY = 0;
       let activePatent = 0;
+      let sweepAngle = 0;
+      let pingPhase = 0;
+      let lastCycle = 0;
 
       canvas.addEventListener('pointermove', (e) => {
         const rect = canvas.getBoundingClientRect();
+        if (!(rect.width > 0 && rect.height > 0)) return;
         const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
         const ny = ((e.clientY - rect.top) / rect.height) * 2 - 1;
-        targetTiltY = nx * 0.9;
-        targetTiltX = -ny * 0.65;
-      });
-      canvas.addEventListener('pointerleave', () => { targetTiltX = 0; targetTiltY = 0; });
+        if (Number.isFinite(nx) && Number.isFinite(ny)) {
+          targetTiltY = Math.max(-1, Math.min(1, nx)) * 0.9;
+          targetTiltX = -Math.max(-1, Math.min(1, ny)) * 0.65;
+        }
+      }, { passive: true });
+
+      function resetTilt() { targetTiltX = 0; targetTiltY = 0; }
+      canvas.addEventListener('pointerleave', resetTilt);
+      canvas.addEventListener('pointercancel', resetTilt);
+
+      function formatPatentReadout(p) {
+        return w > 0 && w < 420 ? `${p.id} · ${p.field}` : `LOCKED: ${p.id} · ${p.field}`;
+      }
 
       function resize() {
         const rect = canvas.getBoundingClientRect();
+        if (!(rect.width > 0 && rect.height > 0)) return;
         w = rect.width;
         h = rect.height;
-        canvas.width = w * dpr;
-        canvas.height = h * dpr;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.max(1, Math.round(w * dpr));
+        canvas.height = Math.max(1, Math.round(h * dpr));
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        if (readout) readout.textContent = formatPatentReadout(patentNodes[activePatent]);
       }
 
-      window.addEventListener('resize', resize);
+      observeCanvasSize(canvas.parentElement || canvas, resize);
       resize();
 
       function project([x, y, z], ax, ay, scale, cx, cy) {
         const cy1 = Math.cos(ay), sy1 = Math.sin(ay);
-        let x1 = x * cy1 - z * sy1;
-        let z1 = x * sy1 + z * cy1;
+        const x1 = x * cy1 - z * sy1;
+        const z1 = x * sy1 + z * cy1;
         const cx1 = Math.cos(ax), sx1 = Math.sin(ax);
-        let y2 = y * cx1 - z1 * sx1;
-        let z2 = y * sx1 + z1 * cx1;
+        const y2 = y * cx1 - z1 * sx1;
+        const z2 = y * sx1 + z1 * cx1;
         const persp = 3.2 / (3.2 - z2);
         return { x: cx + x1 * scale * persp, y: cy + y2 * scale * persp, z: z2 };
       }
 
-      let lastCycle = 0;
+      const loop = createSafeLoop((now, dt) => {
+        if (!(w > 40 && h > 40)) {
+          resize();
+          if (!(w > 40 && h > 40)) return;
+        }
 
-      function draw(t) {
+        const motion = getMotionScale();
         ctx.clearRect(0, 0, w, h);
         const cx = w * 0.5;
         const cy = h * 0.56;
-        const scale = Math.min(w, h) * 0.34;
+        const scale = Math.max(10, Math.min(w, h) * 0.34);
 
-        rotY += 0.0055;
-        tiltX += (targetTiltX - tiltX) * 0.08;
-        tiltY += (targetTiltY - tiltY) * 0.08;
+        rotY = (rotY + 0.33 * dt * motion) % (Math.PI * 200);
+        const damp = 1 - Math.exp(-5 * dt);
+        tiltX = Number.isFinite(tiltX) ? tiltX + (targetTiltX - tiltX) * damp : 0;
+        tiltY = Number.isFinite(tiltY) ? tiltY + (targetTiltY - tiltY) * damp : 0;
 
-        if (t - lastCycle > 2800) {
-          lastCycle = t;
+        if (lastCycle === 0) lastCycle = now;
+        if (now - lastCycle > 2800) {
+          lastCycle = now;
           activePatent = (activePatent + 1) % patentNodes.length;
           const p = patentNodes[activePatent];
-          readout.textContent = `LOCKED: ${p.id} · ${p.field}`;
+          if (readout) readout.textContent = formatPatentReadout(p);
         }
 
         for (let r = 1; r <= 3; r++) {
           ctx.beginPath();
-          ctx.ellipse(cx, cy, scale * (0.65 + r * 0.38), scale * (0.28 + r * 0.16), -0.14, 0, Math.PI * 2);
+          ctx.ellipse(
+            cx,
+            cy,
+            Math.max(1, scale * (0.65 + r * 0.38)),
+            Math.max(1, scale * (0.28 + r * 0.16)),
+            -0.14,
+            0,
+            Math.PI * 2
+          );
           ctx.strokeStyle = `rgba(96, 165, 250, ${0.1 - r * 0.022})`;
           ctx.lineWidth = 1;
           ctx.stroke();
         }
 
-        const sweepAngle = (t * 0.0012) % (Math.PI * 2);
+        sweepAngle = (sweepAngle + 1.2 * dt * motion) % (Math.PI * 2);
         ctx.save();
         ctx.translate(cx, cy);
         ctx.rotate(-0.14);
         ctx.beginPath();
-        ctx.ellipse(0, 0, scale * 1.41, scale * 0.6, 0, sweepAngle, sweepAngle + 0.55);
+        ctx.ellipse(0, 0, Math.max(1, scale * 1.41), Math.max(1, scale * 0.6), 0, sweepAngle, sweepAngle + 0.55);
         ctx.strokeStyle = 'rgba(167, 139, 250, 0.55)';
         ctx.lineWidth = 1.6;
         ctx.stroke();
@@ -1861,17 +2183,17 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
           const p = projected[i];
           const depth = (p.z + 1) * 0.5;
           ctx.beginPath();
-          ctx.arc(p.x, p.y, 1.5 + depth * 1.4, 0, Math.PI * 2);
+          ctx.arc(p.x, p.y, Math.max(0.5, 1.5 + depth * 1.4), 0, Math.PI * 2);
           ctx.fillStyle = `rgba(226, 232, 240, ${0.25 + depth * 0.65})`;
           ctx.fill();
         }
 
         const node = patentNodes[activePatent];
         const np = projected[node.vert];
-        const ping = (t * 0.002) % 1;
+        pingPhase = (pingPhase + 2.0 * dt * motion) % 1;
         ctx.beginPath();
-        ctx.arc(np.x, np.y, 4 + ping * 16, 0, Math.PI * 2);
-        ctx.strokeStyle = `rgba(96, 165, 250, ${(1 - ping) * 0.65})`;
+        ctx.arc(np.x, np.y, Math.max(1, 4 + pingPhase * 16), 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(96, 165, 250, ${(1 - pingPhase) * 0.65})`;
         ctx.lineWidth = 1.2;
         ctx.stroke();
 
@@ -1885,12 +2207,16 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
 
         ctx.font = '500 9.5px "JetBrains Mono", monospace';
         ctx.fillStyle = 'rgba(226, 232, 240, 0.86)';
-        ctx.textAlign = 'left';
-        ctx.fillText(node.id, np.x + 9, np.y + 3);
+        const flipLeft = np.x > w - 92;
+        ctx.textAlign = flipLeft ? 'right' : 'left';
+        ctx.fillText(node.id, flipLeft ? np.x - 9 : np.x + 9, np.y + 3);
+      }, 'patentCanvas');
 
-        requestAnimationFrame(draw);
-      }
-      requestAnimationFrame(draw);
+      loop.start();
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) { lastCycle = 0; resize(); loop.resync(); }
+      });
+      window.addEventListener('pageshow', () => { lastCycle = 0; resize(); loop.resync(); });
     })();
 
     // =========================================================================
@@ -1902,28 +2228,40 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
       const modalDesc = document.getElementById('modalDesc');
       const modalClose = document.getElementById('modalClose');
       const starsCanvas = document.getElementById('modalStars');
-      const sctx = starsCanvas.getContext('2d');
+      const sctx = starsCanvas ? starsCanvas.getContext('2d') : null;
       let stars = [];
-      let rafId = null;
+      let sw = 0, sh = 0;
+      let lastTrigger = null;
+      let lastInputWasKeyboard = false;
+
+      window.addEventListener('keydown', () => { lastInputWasKeyboard = true; }, true);
+      window.addEventListener('pointerdown', () => { lastInputWasKeyboard = false; }, true);
 
       function setupStars() {
-        starsCanvas.width = window.innerWidth;
-        starsCanvas.height = window.innerHeight;
+        if (!starsCanvas || !sctx) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        sw = window.innerWidth;
+        sh = window.innerHeight;
+        starsCanvas.width = Math.max(1, Math.round(sw * dpr));
+        starsCanvas.height = Math.max(1, Math.round(sh * dpr));
+        sctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         const colors = ['#93c5fd', '#f9a8d4', '#e4e4e7', '#c4b5fd'];
         stars = Array.from({ length: 75 }, () => ({
-          x: Math.random() * starsCanvas.width,
-          y: Math.random() * starsCanvas.height,
+          x: Math.random() * sw,
+          y: Math.random() * sh,
           r: 0.7 + Math.random() * 1.4,
           phase: Math.random() * Math.PI * 2,
-          speed: 0.015 + Math.random() * 0.025,
+          speed: 0.9 + Math.random() * 1.5,
           color: colors[Math.floor(Math.random() * colors.length)]
         }));
       }
 
-      function renderStars() {
-        sctx.clearRect(0, 0, starsCanvas.width, starsCanvas.height);
+      const starLoop = createSafeLoop((now, dt) => {
+        if (!sctx || !(sw > 0 && sh > 0)) return;
+        sctx.clearRect(0, 0, sw, sh);
+        const motion = getMotionScale();
         for (const s of stars) {
-          s.phase += s.speed;
+          s.phase += s.speed * dt * motion;
           const a = 0.2 + ((Math.sin(s.phase) + 1) * 0.5) * 0.65;
           sctx.globalAlpha = a;
           sctx.fillStyle = s.color;
@@ -1932,52 +2270,74 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
           sctx.fill();
         }
         sctx.globalAlpha = 1;
-        rafId = requestAnimationFrame(renderStars);
-      }
+      }, 'modalStars');
 
-      function openModal(name, desc) {
-        modalTitle.textContent = name;
-        modalDesc.textContent = desc;
+      function openModal(name, desc, triggerEl) {
+        if (!modal || !modalTitle || !modalDesc) return;
+        lastTrigger = triggerEl || null;
+        modalTitle.textContent = name || 'Project';
+        modalDesc.textContent = desc || '';
         modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
         setupStars();
-        if (!rafId) renderStars();
-      }
-
-      function closeModal() {
-        modal.classList.remove('open');
-        if (rafId) {
-          cancelAnimationFrame(rafId);
-          rafId = null;
+        starLoop.start();
+        if (lastInputWasKeyboard && modalClose) {
+          modalClose.focus({ preventScroll: true });
+        } else {
+          modal.focus({ preventScroll: true });
         }
       }
 
+      function closeModal() {
+        if (!modal) return;
+        modal.classList.remove('open');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+        starLoop.stop();
+        if (lastTrigger && typeof lastTrigger.focus === 'function') {
+          lastTrigger.focus({ preventScroll: true });
+        }
+      }
+
+      window.addEventListener('resize', () => {
+        if (modal && modal.classList.contains('open')) setupStars();
+      }, { passive: true });
+
       document.querySelectorAll('.lab-card').forEach(btn => {
         btn.addEventListener('click', () => {
-          openModal(btn.dataset.project, btn.dataset.desc);
+          openModal(btn.dataset.project, btn.dataset.desc, btn);
         });
       });
 
-      modalClose.addEventListener('click', closeModal);
-      modal.addEventListener('click', (e) => {
-        if (e.target === modal) closeModal();
-      });
+      if (modalClose) modalClose.addEventListener('click', closeModal);
+      if (modal) {
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) closeModal();
+        });
+      }
       window.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
+        if (e.key === 'Escape' && modal && modal.classList.contains('open')) closeModal();
       });
 
       const copyBtn = document.getElementById('copyEmailBtn');
       const emailLabel = document.getElementById('emailLabel');
-      copyBtn.addEventListener('click', async () => {
-        try {
-          await navigator.clipboard.writeText('rioz3@protonmail.com');
-          emailLabel.textContent = 'Copied rioz3@protonmail.com';
-          setTimeout(() => {
-            emailLabel.textContent = 'rioz3@protonmail.com';
-          }, 1800);
-        } catch {
-          window.location.href = 'mailto:rioz3@protonmail.com';
-        }
-      });
+      let copyTimer = null;
+      if (copyBtn && emailLabel) {
+        copyBtn.addEventListener('click', async () => {
+          try {
+            await navigator.clipboard.writeText('rioz3@protonmail.com');
+            emailLabel.textContent = 'Copied rioz3@protonmail.com';
+            if (copyTimer) clearTimeout(copyTimer);
+            copyTimer = setTimeout(() => {
+              emailLabel.textContent = 'rioz3@protonmail.com';
+              copyTimer = null;
+            }, 1800);
+          } catch {
+            window.location.href = 'mailto:rioz3@protonmail.com';
+          }
+        });
+      }
     })();
   </script>
 </body>

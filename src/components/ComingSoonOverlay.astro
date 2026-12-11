@@ -22,7 +22,7 @@
   const canvas = document.getElementById('coming-soon-canvas') as HTMLCanvasElement;
   const ctx = canvas.getContext('2d')!;
 
-  let animId: number;
+  let animId: number | null = null;
   let particles: { x: number; y: number; vx: number; vy: number; size: number; alpha: number; color: string }[] = [];
 
   function resizeCanvas() {
@@ -84,6 +84,10 @@
   }
 
   function openOverlay(name: string) {
+    if (animId !== null) {
+      cancelAnimationFrame(animId);
+      animId = null;
+    }
     projectName.textContent = name;
     overlay.classList.add('active');
     document.body.style.overflow = 'hidden';
@@ -95,7 +99,10 @@
   function closeOverlay() {
     overlay.classList.remove('active');
     document.body.style.overflow = '';
-    cancelAnimationFrame(animId);
+    if (animId !== null) {
+      cancelAnimationFrame(animId);
+      animId = null;
+    }
   }
 
   document.querySelectorAll('.coming-soon-trigger').forEach(el => {
