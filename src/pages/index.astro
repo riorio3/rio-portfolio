@@ -40,15 +40,17 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
 
   <style>
     :root {
-      --bg: #0b0c10;
-      --surface: #13151c;
-      --surface-hover: #191c26;
+      --bg: #08090d;
+      --surface: rgba(12, 14, 21, 0.78);
+      --surface-hover: rgba(18, 21, 32, 0.88);
+      --surface-viz: rgba(10, 12, 19, 0.74);
       --border: rgba(255, 255, 255, 0.13);
-      --border-hover: rgba(255, 255, 255, 0.28);
+      --border-hover: rgba(229, 192, 123, 0.36);
       --text: #fafafa;
-      --text-secondary: #b8bcc9;
-      --text-muted: #8d93a6;
+      --text-secondary: #c2c6d4;
+      --text-muted: #9299ad;
       --live: #34d399;
+      --gold: #e5c07b;
       --amber: #f59e0b;
       --coral: #fb7185;
       --cyan: #60a5fa;
@@ -79,21 +81,24 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
     body {
       min-height: 100vh;
       background-color: var(--bg);
-      background-image:
-        radial-gradient(ellipse 68% 280px at 50% 280px, rgba(214, 179, 106, 0.10) 0%, rgba(52, 211, 153, 0.045) 46%, transparent 76%);
       overflow-x: clip;
       position: relative;
     }
 
-    body::after {
-      content: '';
+    /* Full-Viewport Ancient Telemetry Observatory Canvas (GPU-promoted, zero scroll invalidation) */
+    #worldBg {
       position: fixed;
       inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 0;
       pointer-events: none;
-      z-index: 60;
-      opacity: 0.028;
-      background-size: 200px 200px;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      transform: translateZ(0);
+      contain: strict;
+      background:
+        radial-gradient(ellipse 36% 52% at 0% 45%, rgba(229, 192, 123, 0.085) 0%, transparent 72%),
+        radial-gradient(ellipse 36% 52% at 100% 55%, rgba(52, 211, 153, 0.085) 0%, transparent 72%);
     }
 
     a {
@@ -109,15 +114,14 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
       cursor: pointer;
     }
 
-    /* Top Nav */
+    /* Top Nav (seamless multi-stop vertical obsidian fade — zero hard cut line & zero GPU blur stalls) */
     .topbar {
       position: sticky;
       top: 0;
       z-index: 40;
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      background: rgba(11, 12, 16, 0.86);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      background: linear-gradient(180deg, rgba(8, 9, 13, 0.98) 0%, rgba(8, 9, 13, 0.90) 52%, rgba(8, 9, 13, 0.42) 78%, rgba(8, 9, 13, 0) 100%);
+      border-bottom: none;
+      padding-bottom: 18px;
     }
 
     .topbar-inner {
@@ -142,13 +146,13 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
       font-weight: 700;
       letter-spacing: 0.02em;
       color: var(--text);
-      background: rgba(255, 255, 255, 0.05);
+      background: rgba(8, 9, 13, 0.96);
       transition: border-color 0.25s ease, background 0.25s ease, transform 0.25s ease;
     }
 
     .monogram:hover {
-      border-color: rgba(255, 255, 255, 0.35);
-      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(229, 192, 123, 0.55);
+      background: rgba(24, 22, 18, 0.96);
       transform: scale(1.04);
     }
 
@@ -181,17 +185,19 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
     .nav-cta:hover {
       background: #ffffff;
       transform: translateY(-1px);
-      box-shadow: 0 6px 20px rgba(255, 255, 255, 0.14);
+      box-shadow: 0 6px 20px rgba(255, 255, 255, 0.16);
     }
 
-    /* Main Container */
+    /* Main Foreground Layer */
     .container {
+      position: relative;
+      z-index: 10;
       max-width: 1120px;
       margin: 0 auto;
       padding: 0 28px;
     }
 
-    /* Hero: Living Rosetta — Pharaoh Hieroglyphics × Morse Code × Biology */
+    /* Hero */
     .hero {
       position: relative;
       padding: 112px 0 88px;
@@ -200,39 +206,8 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
       align-items: center;
       justify-content: center;
       text-align: center;
-      min-height: 390px;
+      min-height: 370px;
       cursor: crosshair;
-    }
-
-    .hero-canvas-wrap {
-      position: absolute;
-      top: 0;
-      bottom: -12px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: min(1400px, 100vw);
-      pointer-events: none;
-      overflow: hidden;
-      mask-image:
-        linear-gradient(to bottom, transparent 0%, #000 18%, #000 84%, transparent 100%),
-        radial-gradient(ellipse 80% 82% at 50% 50%, #000 46%, transparent 98%);
-      mask-composite: intersect;
-      -webkit-mask-image:
-        linear-gradient(to bottom, transparent 0%, #000 18%, #000 84%, transparent 100%),
-        radial-gradient(ellipse 80% 82% at 50% 50%, #000 46%, transparent 98%);
-      -webkit-mask-composite: source-in;
-    }
-
-    .hero-canvas-wrap::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 54px;
-      background: linear-gradient(to bottom, var(--bg) 0%, transparent 100%);
-      pointer-events: none;
-      z-index: 2;
     }
 
     .hero-aura {
@@ -240,20 +215,13 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
       top: 50%;
       left: 50%;
       transform: translate(-50%, -50%);
-      width: min(680px, 88vw);
-      height: 240px;
+      width: min(760px, 92vw);
+      height: 290px;
       background:
-        radial-gradient(ellipse at 45% 50%, rgba(214, 179, 106, 0.14) 0%, transparent 62%),
-        radial-gradient(ellipse at 58% 52%, rgba(52, 211, 153, 0.08) 0%, transparent 64%);
-      filter: blur(44px);
+        radial-gradient(ellipse 46% 52% at 45% 50%, rgba(214, 179, 106, 0.14) 0%, rgba(214, 179, 106, 0.04) 45%, transparent 74%),
+        radial-gradient(ellipse 46% 52% at 58% 52%, rgba(52, 211, 153, 0.08) 0%, rgba(52, 211, 153, 0.02) 48%, transparent 76%);
       pointer-events: none;
       z-index: 1;
-    }
-
-    #heroField {
-      width: 100%;
-      height: 100%;
-      display: block;
     }
 
     .hero-title {
@@ -269,7 +237,7 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
       -webkit-text-fill-color: transparent;
       background-clip: text;
       user-select: none;
-      filter: drop-shadow(0 12px 28px rgba(0, 0, 0, 0.72));
+      filter: drop-shadow(0 12px 30px rgba(0, 0, 0, 0.85));
     }
 
     .hero-morse-ticker {
@@ -282,7 +250,11 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
       font-family: var(--font-mono);
       font-size: 11px;
       letter-spacing: 0.24em;
-      color: rgba(232, 198, 126, 0.85);
+      color: rgba(236, 204, 136, 0.92);
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(8, 9, 13, 0.72);
+      border: 1px solid rgba(229, 192, 123, 0.18);
       user-select: none;
       pointer-events: none;
     }
@@ -319,6 +291,7 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
       display: inline-flex;
       align-items: center;
       gap: 8px;
+      text-shadow: 0 0 12px rgba(8, 9, 13, 0.98), 0 1px 6px rgba(8, 9, 13, 0.98);
     }
 
     .live-dot {
@@ -339,9 +312,10 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
       font-family: var(--font-mono);
       font-size: 11px;
       color: var(--text-muted);
+      text-shadow: 0 0 12px rgba(8, 9, 13, 0.98), 0 1px 6px rgba(8, 9, 13, 0.98);
     }
 
-    /* Shipped Flagship Grid */
+    /* Shipped Flagship Grid — Smoked Obsidian Glass (Zero GPU Blur Stalls) */
     .shipped-section {
       padding-bottom: 72px;
     }
@@ -356,31 +330,33 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
       position: relative;
       display: flex;
       flex-direction: column;
-      background: var(--surface);
+      background: linear-gradient(180deg, rgba(20, 23, 34, 0.78) 0%, rgba(11, 13, 20, 0.82) 100%);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
       overflow: hidden;
-      transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.42);
+      transition: border-color 0.3s ease, background 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
     }
 
     .flagship-card::before {
       content: '';
       position: absolute;
       top: 0;
-      left: 16%;
-      right: 16%;
+      left: 14%;
+      right: 14%;
       height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.22), transparent);
-      opacity: 0.5;
+      background: linear-gradient(90deg, transparent, rgba(229, 192, 123, 0.38), rgba(52, 211, 153, 0.28), transparent);
+      opacity: 0.65;
       transition: opacity 0.3s ease;
       pointer-events: none;
       z-index: 3;
     }
 
     .flagship-card:hover {
+      background: var(--surface-hover);
       border-color: var(--border-hover);
       transform: translateY(-3px);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.56), 0 0 28px rgba(229, 192, 123, 0.08);
     }
 
     .flagship-card:hover::before {
@@ -390,7 +366,7 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
     .viz-stage {
       position: relative;
       height: 268px;
-      background: #0e1017;
+      background: var(--surface-viz);
       border-bottom: 1px solid rgba(255, 255, 255, 0.09);
       overflow: hidden;
     }
@@ -420,12 +396,11 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
       font-size: 10px;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: rgba(244, 244, 248, 0.85);
-      background: rgba(11, 12, 16, 0.82);
+      color: rgba(244, 244, 248, 0.88);
+      background: rgba(11, 12, 16, 0.88);
       border: 1px solid rgba(255, 255, 255, 0.16);
       padding: 4px 8px;
       border-radius: 6px;
-      backdrop-filter: blur(6px);
       white-space: nowrap;
       flex-shrink: 0;
     }
@@ -434,11 +409,10 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
       font-family: var(--font-mono);
       font-size: 10.5px;
       color: rgba(255, 255, 255, 0.94);
-      background: rgba(11, 12, 16, 0.86);
+      background: rgba(11, 12, 16, 0.90);
       border: 1px solid rgba(255, 255, 255, 0.16);
       padding: 4px 9px;
       border-radius: 6px;
-      backdrop-filter: blur(6px);
       font-variant-numeric: tabular-nums;
       transition: border-color 0.2s ease;
       white-space: nowrap;
@@ -512,7 +486,7 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
     .meta-chip {
       font-family: var(--font-mono);
       font-size: 11px;
-      color: #b4bacb;
+      color: #b8bed0;
       background: rgba(255, 255, 255, 0.06);
       border: 1px solid rgba(255, 255, 255, 0.13);
       padding: 4px 9px;
@@ -527,26 +501,28 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
     .lab-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 12px;
+      gap: 14px;
     }
 
     .lab-card {
       text-align: left;
       position: relative;
       padding: 18px 20px;
-      background: rgba(19, 21, 28, 0.92);
+      background: linear-gradient(180deg, rgba(19, 22, 33, 0.76) 0%, rgba(11, 13, 20, 0.80) 100%);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
       display: flex;
       flex-direction: column;
       gap: 8px;
-      transition: border-color 0.25s ease, background 0.25s ease, transform 0.25s ease;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.34);
+      transition: border-color 0.25s ease, background 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
     }
 
     .lab-card:hover {
       background: var(--surface-hover);
       border-color: var(--border-hover);
       transform: translateY(-2px);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45), 0 0 20px rgba(52, 211, 153, 0.07);
     }
 
     .lab-top {
@@ -571,13 +547,13 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      color: #c7cbd8;
+      color: #cbd0df;
       transition: color 0.25s ease, border-color 0.25s ease;
     }
 
     .lab-card:hover .lab-glyph {
       color: var(--text);
-      border-color: rgba(255, 255, 255, 0.22);
+      border-color: rgba(229, 192, 123, 0.4);
     }
 
     .lab-name {
@@ -593,7 +569,7 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
       font-size: 9.5px;
       letter-spacing: 0.09em;
       text-transform: uppercase;
-      color: #a5acc0;
+      color: #abb2c6;
       background: rgba(255, 255, 255, 0.04);
       border: 1px solid rgba(255, 255, 255, 0.14);
       padding: 2px 7px;
@@ -609,19 +585,20 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
     /* Ambient Horizon Footer */
     .footer-wrap {
       position: relative;
+      z-index: 10;
       border-top: 1px solid rgba(255, 255, 255, 0.1);
+      background: linear-gradient(to bottom, rgba(8, 9, 13, 0.72), rgba(8, 9, 13, 0.94));
       overflow: hidden;
     }
 
     .footer-glow {
       position: absolute;
-      bottom: -90px;
+      bottom: -110px;
       left: 50%;
       transform: translateX(-50%);
-      width: min(860px, 95vw);
-      height: 180px;
-      background: radial-gradient(ellipse at center, rgba(96, 165, 250, 0.16) 0%, rgba(167, 139, 250, 0.12) 38%, rgba(251, 113, 133, 0.08) 65%, transparent 100%);
-      filter: blur(36px);
+      width: min(940px, 98vw);
+      height: 240px;
+      background: radial-gradient(ellipse 52% 54% at center, rgba(96, 165, 250, 0.14) 0%, rgba(167, 139, 250, 0.09) 38%, rgba(251, 113, 133, 0.05) 62%, transparent 82%);
       pointer-events: none;
     }
 
@@ -649,7 +626,6 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
       font-size: 13.5px;
       color: var(--text-secondary);
       transition: color 0.2s ease;
-      position: relative;
     }
 
     .footer-link:hover {
@@ -671,8 +647,8 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
 
     .copy-email-btn:hover {
       color: var(--text);
-      border-color: rgba(255, 255, 255, 0.22);
-      background: rgba(255, 255, 255, 0.05);
+      border-color: rgba(255, 255, 255, 0.26);
+      background: rgba(255, 255, 255, 0.07);
     }
 
     .footer-copy {
@@ -681,7 +657,7 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
       color: var(--text-muted);
     }
 
-    /* Upgraded Starry Coming Soon Modal */
+    /* Opaque Starry Coming Soon Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -825,11 +801,10 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
       }
       .hero {
         padding: 58px 0 42px;
-        min-height: 260px;
+        min-height: 250px;
       }
       .hero-aura {
-        height: 140px;
-        filter: blur(30px);
+        height: 170px;
       }
       .viz-stage {
         height: 230px;
@@ -856,6 +831,8 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
   </style>
 </head>
 <body>
+  <canvas id="worldBg" aria-hidden="true"></canvas>
+
   <!-- Sticky Top Bar -->
   <header class="topbar">
     <div class="topbar-inner">
@@ -869,11 +846,8 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
   </header>
 
   <main class="container">
-    <!-- Ultra-Minimal Hero + Living Rosetta (Pharaoh Hieroglyphics × Morse × Biology) -->
+    <!-- Ultra-Minimal Hero -->
     <section class="hero" id="hero">
-      <div class="hero-canvas-wrap">
-        <canvas id="heroField" aria-hidden="true"></canvas>
-      </div>
       <div class="hero-aura" aria-hidden="true"></div>
       <h1 class="hero-title">Rio Zelaya</h1>
       <div class="hero-morse-ticker" aria-hidden="true">
@@ -962,7 +936,7 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
             </span>
             <span class="lab-status">Soon</span>
           </div>
-          <p class="lab-desc">Pocket cordless 1/3 MHz ultrasound pebble — solid balm &amp; motion-gated safety.</p>
+          <p class="lab-desc">Pocket cordless 1/3 MHz therapeutic ultrasound pebble — zero-mess coupling &amp; motion-gated safety.</p>
         </button>
 
         <button class="lab-card" data-project="CarePulse" data-desc="50-state predictive safety intelligence for licensed daycares and assisted living homes — live state inspection feeds, NLP risk scoring, and operator contagion.">
@@ -981,7 +955,7 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
           <p class="lab-desc">50-state predictive safety intelligence for licensed daycares and assisted living homes.</p>
         </button>
 
-        <button class="lab-card" data-project="LockPulse" data-desc="Inland river chokepoint & barge freight risk terminal — live USACE locks, NOAA/USGS hydrology, and USDA tariff forecasts.">
+        <button class="lab-card" data-project="LockPulse" data-desc="Inland river chokepoint &amp; barge freight risk terminal — live USACE locks, NOAA/USGS hydrology, and USDA tariff forecasts.">
           <div class="lab-top">
             <span class="lab-id-wrap">
               <span class="lab-glyph" aria-hidden="true">
@@ -1130,7 +1104,7 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
     </footer>
   </div>
 
-  <!-- Upgraded Coming Soon Modal -->
+  <!-- Opaque Starry Coming Soon Modal -->
   <div class="modal-backdrop" id="labModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="modalTitle" tabindex="-1">
     <canvas id="modalStars" aria-hidden="true"></canvas>
     <button class="modal-close" id="modalClose" aria-label="Close modal">&times;</button>
@@ -1145,7 +1119,7 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
 
   <script is:inline>
     // =========================================================================
-    // 0. SHARED CANVAS UTILITIES & UNFREEZEABLE ANIMATION LOOP ENGINE
+    // 0. SHARED UTILITIES & UNFREEZEABLE ANIMATION LOOP ENGINE
     // =========================================================================
     const reducedMotionQuery = typeof window.matchMedia === 'function'
       ? window.matchMedia('(prefers-reduced-motion: reduce)')
@@ -1245,21 +1219,719 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
       }
     }
 
+    function traceHieroglyph(ctx, type, s) {
+      switch (((type % 10) + 10) % 10) {
+        case 0: // Ankh
+          ctx.beginPath();
+          ctx.ellipse(0, -s * 0.45, Math.max(0.5, s * 0.28), Math.max(0.5, s * 0.36), 0, 0, Math.PI * 2);
+          ctx.moveTo(0, -s * 0.08);
+          ctx.lineTo(0, s * 0.78);
+          ctx.moveTo(-s * 0.45, s * 0.08);
+          ctx.lineTo(s * 0.45, s * 0.08);
+          ctx.stroke();
+          break;
+        case 1: // Eye of Horus
+          ctx.beginPath();
+          ctx.moveTo(-s * 0.65, -s * 0.15);
+          ctx.quadraticCurveTo(0, -s * 0.62, s * 0.68, -s * 0.12);
+          ctx.moveTo(-s * 0.55, 0);
+          ctx.quadraticCurveTo(0, -s * 0.36, s * 0.55, 0);
+          ctx.quadraticCurveTo(0, s * 0.3, -s * 0.55, 0);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(0, -s * 0.02, Math.max(0.5, s * 0.16), 0, Math.PI * 2);
+          ctx.fill();
+          ctx.beginPath();
+          ctx.moveTo(s * 0.05, s * 0.18);
+          ctx.lineTo(s * 0.05, s * 0.58);
+          ctx.moveTo(-s * 0.12, s * 0.18);
+          ctx.quadraticCurveTo(-s * 0.42, s * 0.55, -s * 0.18, s * 0.68);
+          ctx.stroke();
+          break;
+        case 2: // Djed Pillar
+          ctx.beginPath();
+          ctx.moveTo(-s * 0.28, s * 0.7);
+          ctx.lineTo(-s * 0.18, -s * 0.65);
+          ctx.lineTo(s * 0.18, -s * 0.65);
+          ctx.lineTo(s * 0.28, s * 0.7);
+          ctx.closePath();
+          for (let k = -3; k <= 0; k++) {
+            const yy = k * s * 0.18 - s * 0.08;
+            ctx.moveTo(-s * 0.44, yy);
+            ctx.lineTo(s * 0.44, yy);
+          }
+          ctx.stroke();
+          break;
+        case 3: // Pyramid + Solar Disk
+          ctx.beginPath();
+          ctx.moveTo(0, -s * 0.38);
+          ctx.lineTo(s * 0.62, s * 0.58);
+          ctx.lineTo(-s * 0.62, s * 0.58);
+          ctx.closePath();
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(0, -s * 0.62, Math.max(0.5, s * 0.16), 0, Math.PI * 2);
+          ctx.stroke();
+          break;
+        case 4: // Water Ripples
+          for (let row = -1; row <= 1; row++) {
+            const yy = row * s * 0.32;
+            ctx.beginPath();
+            for (let j = 0; j <= 4; j++) {
+              const xx = -s * 0.6 + j * (s * 0.3);
+              const dy = j % 2 === 0 ? -s * 0.09 : s * 0.09;
+              if (j === 0) ctx.moveTo(xx, yy + dy);
+              else ctx.lineTo(xx, yy + dy);
+            }
+            ctx.stroke();
+          }
+          break;
+        case 5: // Shen Ring
+          ctx.beginPath();
+          ctx.arc(0, -s * 0.08, Math.max(0.5, s * 0.44), 0, Math.PI * 2);
+          ctx.moveTo(-s * 0.52, s * 0.42);
+          ctx.lineTo(s * 0.52, s * 0.42);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(0, -s * 0.08, Math.max(0.5, s * 0.12), 0, Math.PI * 2);
+          ctx.fill();
+          break;
+        case 6: // Sacred Scarab
+          ctx.beginPath();
+          ctx.ellipse(0, s * 0.05, Math.max(0.5, s * 0.34), Math.max(0.5, s * 0.48), 0, 0, Math.PI * 2);
+          ctx.moveTo(0, -s * 0.42);
+          ctx.lineTo(0, s * 0.52);
+          ctx.moveTo(-s * 0.34, -s * 0.06);
+          ctx.lineTo(s * 0.34, -s * 0.06);
+          ctx.moveTo(-s * 0.56, -s * 0.25);
+          ctx.lineTo(-s * 0.32, -s * 0.1);
+          ctx.moveTo(s * 0.56, -s * 0.25);
+          ctx.lineTo(s * 0.32, -s * 0.1);
+          ctx.moveTo(-s * 0.52, s * 0.32);
+          ctx.lineTo(-s * 0.3, s * 0.2);
+          ctx.moveTo(s * 0.52, s * 0.32);
+          ctx.lineTo(s * 0.3, s * 0.2);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(0, -s * 0.62, Math.max(0.5, s * 0.13), 0, Math.PI * 2);
+          ctx.stroke();
+          break;
+        case 7: // Lotus
+          ctx.beginPath();
+          ctx.moveTo(0, s * 0.68);
+          ctx.lineTo(0, -s * 0.52);
+          ctx.moveTo(0, s * 0.1);
+          ctx.quadraticCurveTo(-s * 0.55, -s * 0.05, -s * 0.42, -s * 0.55);
+          ctx.quadraticCurveTo(-s * 0.15, -s * 0.35, 0, -s * 0.52);
+          ctx.moveTo(0, s * 0.1);
+          ctx.quadraticCurveTo(s * 0.55, -s * 0.05, s * 0.42, -s * 0.55);
+          ctx.quadraticCurveTo(s * 0.15, -s * 0.35, 0, -s * 0.52);
+          ctx.stroke();
+          break;
+        case 8: // Winged Sun Disk
+          ctx.beginPath();
+          ctx.arc(0, 0, Math.max(0.5, s * 0.2), 0, Math.PI * 2);
+          ctx.moveTo(-s * 0.22, -s * 0.04);
+          ctx.quadraticCurveTo(-s * 0.55, -s * 0.28, -s * 0.78, -s * 0.08);
+          ctx.quadraticCurveTo(-s * 0.52, s * 0.14, -s * 0.22, s * 0.08);
+          ctx.moveTo(s * 0.22, -s * 0.04);
+          ctx.quadraticCurveTo(s * 0.55, -s * 0.28, s * 0.78, -s * 0.08);
+          ctx.quadraticCurveTo(s * 0.52, s * 0.14, s * 0.22, s * 0.08);
+          ctx.stroke();
+          break;
+        case 9: // Cartouche Tablet
+          ctx.beginPath();
+          safeRoundRect(ctx, -s * 0.3, -s * 0.62, s * 0.6, s * 1.12, s * 0.3);
+          ctx.moveTo(-s * 0.42, s * 0.56);
+          ctx.lineTo(s * 0.42, s * 0.56);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(0, -s * 0.22, Math.max(0.5, s * 0.08), 0, Math.PI * 2);
+          ctx.fill();
+          ctx.beginPath();
+          ctx.moveTo(-s * 0.14, s * 0.12);
+          ctx.lineTo(s * 0.14, s * 0.12);
+          ctx.stroke();
+          break;
+      }
+    }
+
+    function drawHieroglyph(ctx, type, x, y, s, alpha, isGold, glowStrength, altColor) {
+      if (!(s > 0.5 && alpha > 0.005)) return;
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+
+      if (glowStrength > 0.22) {
+        ctx.strokeStyle = altColor
+          ? `rgba(52, 211, 153, ${Math.min(0.32, glowStrength * 0.28)})`
+          : `rgba(229, 192, 123, ${Math.min(0.34, glowStrength * 0.3)})`;
+        ctx.fillStyle = ctx.strokeStyle;
+        ctx.lineWidth = 4.2 * glowStrength + 1.4;
+        traceHieroglyph(ctx, type, s);
+      }
+
+      ctx.strokeStyle = altColor
+        ? `rgba(110, 231, 183, ${alpha})`
+        : (isGold ? `rgba(229, 192, 123, ${alpha})` : `rgba(218, 206, 184, ${alpha})`);
+      ctx.fillStyle = ctx.strokeStyle;
+      ctx.lineWidth = isGold ? 1.25 : 0.95;
+      traceHieroglyph(ctx, type, s);
+      ctx.restore();
+    }
+
     // =========================================================================
-    // 1. HERO: LIVING ROSETTA — PHARAOH HIEROGLYPHICS × MORSE CODE × BIOLOGY
+    // 1. FULL-VIEWPORT ANCIENT TELEMETRY OBSERVATORY (60FPS SCROLL-OPTIMIZED)
     // =========================================================================
-    (function initHeroField() {
-      const canvas = document.getElementById('heroField');
-      const hero = document.getElementById('hero');
-      const morseLamp = document.getElementById('morseLamp');
-      const morseReadout = document.getElementById('morseReadout');
-      if (!canvas || !hero) return;
+    (function initObservatoryWorld() {
+      const canvas = document.getElementById('worldBg');
+      if (!canvas) return;
       const ctx = canvas.getContext('2d');
       if (!ctx) return;
 
-      let w = 0, h = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const pointer = { x: -9999, y: -9999, active: false };
-      const pulses = [];
+      let w = 0, h = 0, dpr = 1;
+      let scrollY = window.scrollY || 0;
+      let heroBaseCenterY = 240;
+      let labBaseCenterY = 1220;
+      const pointer = { x: -9999, y: -9999, sx: -9999, sy: -9999, active: false };
+      const sonarPings = [];
+
+      window.addEventListener('scroll', () => {
+        scrollY = window.scrollY || 0;
+      }, { passive: true });
+
+      const MORSE_SEQ = '.-. .. ---   --.. . .-.. .- -.-- .-   ';
+      let morseCycleLen = 0;
+      for (let k = 0; k < MORSE_SEQ.length; k++) {
+        const ch = MORSE_SEQ[k];
+        morseCycleLen += ch === '-' ? 20 : (ch === '.' ? 10 : 12);
+      }
+
+      const stars = [];
+      const hiddenGlyphs = [];
+      const astrolabeNodes = [];
+      const flankGlyphs = [];
+
+      function initObservatory() {
+        stars.length = 0;
+        const starCount = Math.min(130, Math.max(55, Math.floor((w * h) / 16000)));
+        for (let i = 0; i < starCount; i++) {
+          stars.push({
+            x: Math.random() * w,
+            y: Math.random() * h,
+            r: 0.6 + Math.random() * 1.4,
+            phase: Math.random() * Math.PI * 2,
+            speed: 0.8 + Math.random() * 1.4,
+            hue: i % 4 === 0 ? 'gold' : (i % 5 === 0 ? 'bio' : 'white')
+          });
+        }
+
+        hiddenGlyphs.length = 0;
+        const cols = Math.max(7, Math.floor(w / 145));
+        const tileH = Math.max(h + 240, 1080);
+        const rows = Math.max(6, Math.floor(tileH / 145));
+        for (let c = 0; c < cols; c++) {
+          for (let r = 0; r < rows; r++) {
+            hiddenGlyphs.push({
+              x: ((c + 0.5) / cols) * w + ((r % 2) * 20 - 10),
+              y: ((r + 0.5) / rows) * tileH,
+              tileH,
+              type: (c * 5 + r * 3) % 10,
+              size: 11 + ((c + r) % 3) * 2.2,
+              glow: 0,
+              phase: Math.random() * Math.PI * 2
+            });
+          }
+        }
+
+        astrolabeNodes.length = 0;
+        for (let i = 0; i < 16; i++) {
+          astrolabeNodes.push({
+            ring: i % 4,
+            angle: (i / 16) * Math.PI * 2,
+            speed: (i % 2 === 0 ? 1 : -1) * (0.04 + (i % 4) * 0.025),
+            hue: i % 2 === 0 ? 'gold' : 'bio',
+            size: 2.2 + (i % 3) * 0.9
+          });
+        }
+
+        flankGlyphs.length = 0;
+        for (let i = 0; i < 10; i++) {
+          flankGlyphs.push({ type: i, fracY: (i + 0.5) / 10, phase: i * 0.7 });
+        }
+      }
+
+      const heroEl = document.getElementById('hero');
+      const labEl = document.getElementById('lab');
+
+      function cacheSectionAnchors() {
+        const sy = window.scrollY || 0;
+        if (heroEl) {
+          const r = heroEl.getBoundingClientRect();
+          heroBaseCenterY = r.top + sy + r.height * 0.52;
+        }
+        if (labEl) {
+          const r = labEl.getBoundingClientRect();
+          labBaseCenterY = r.top + sy + r.height * 0.45;
+        }
+      }
+
+      function resize() {
+        const nextW = window.innerWidth;
+        const nextH = window.innerHeight;
+        const nextDpr = Math.min(window.devicePixelRatio || 1, nextW > 2000 ? 1 : (nextW > 1400 ? 1.25 : 1.5));
+        if (!(nextW > 0 && nextH > 0)) return;
+        if (Math.abs(nextW - w) < 2 && Math.abs(nextH - h) < 2 && nextDpr === dpr && stars.length > 0) return;
+
+        w = nextW;
+        h = nextH;
+        dpr = nextDpr;
+        canvas.width = Math.max(1, Math.round(w * dpr));
+        canvas.height = Math.max(1, Math.round(h * dpr));
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        scrollY = window.scrollY || 0;
+        initObservatory();
+        cacheSectionAnchors();
+      }
+
+      window.addEventListener('pointermove', (e) => {
+        pointer.x = e.clientX;
+        pointer.y = e.clientY;
+        if (!pointer.active) {
+          pointer.sx = e.clientX;
+          pointer.sy = e.clientY;
+        }
+        pointer.active = true;
+      }, { passive: true });
+      window.addEventListener('pointerleave', () => { pointer.active = false; });
+      window.addEventListener('pointercancel', () => { pointer.active = false; });
+      window.addEventListener('pointerup', (e) => {
+        if (e.pointerType && e.pointerType !== 'mouse') pointer.active = false;
+      });
+
+      document.addEventListener('click', (e) => {
+        if (e.target && e.target.closest && e.target.closest('.modal-backdrop')) return;
+        sonarPings.push({ x: e.clientX, y: e.clientY, t0: null });
+        if (sonarPings.length > 4) sonarPings.shift();
+      });
+
+      window.addEventListener('resize', resize, { passive: true });
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(cacheSectionAnchors).catch(() => {});
+      }
+      resize();
+
+      let simTime = 0;
+      let morseOffsetL = 0;
+      let morseOffsetR = 0;
+
+      // Batched Vertical 3D DNA Double Helix along left/right flanks
+      function drawVerticalHelix(cx, amp, dir, curScrollY, t, alphaScale) {
+        const steps = Math.min(68, Math.max(40, Math.floor(h / 18)));
+        const sA = [], sB = [];
+        for (let i = 0; i <= steps; i++) {
+          const frac = i / steps;
+          const y = frac * h;
+          const ang = frac * Math.PI * 5.2 + dir * (t * 0.9 + curScrollY * 0.0055);
+          let bendX = 0;
+          if (pointer.active) {
+            const d = Math.hypot(cx - pointer.sx, y - pointer.sy);
+            if (d < 220) bendX = (1 - d / 220) * ((pointer.sx - cx) * 0.22);
+          }
+          sA.push({ x: cx + Math.sin(ang) * amp + bendX, y, z: Math.cos(ang) });
+          sB.push({ x: cx + Math.sin(ang + Math.PI) * amp + bendX, y, z: -Math.cos(ang) });
+        }
+
+        ctx.lineWidth = 0.85;
+        ctx.setLineDash([6, 4]);
+        ctx.beginPath();
+        for (let i = 2; i < steps; i += 4) {
+          ctx.moveTo(sA[i].x, sA[i].y);
+          ctx.lineTo(sB[i].x, sB[i].y);
+        }
+        ctx.strokeStyle = `rgba(229, 192, 123, ${0.18 * alphaScale})`;
+        ctx.stroke();
+
+        ctx.beginPath();
+        for (let i = 4; i < steps; i += 4) {
+          ctx.moveTo(sA[i].x, sA[i].y);
+          ctx.lineTo(sB[i].x, sB[i].y);
+        }
+        ctx.strokeStyle = `rgba(52, 211, 153, ${0.18 * alphaScale})`;
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        ctx.lineWidth = 1.25;
+        ctx.beginPath();
+        for (let i = 0; i <= steps; i++) (i === 0 ? ctx.moveTo(sA[i].x, sA[i].y) : ctx.lineTo(sA[i].x, sA[i].y));
+        ctx.strokeStyle = `rgba(229, 192, 123, ${0.32 * alphaScale})`;
+        ctx.stroke();
+
+        ctx.beginPath();
+        for (let i = 0; i <= steps; i++) (i === 0 ? ctx.moveTo(sB[i].x, sB[i].y) : ctx.lineTo(sB[i].x, sB[i].y));
+        ctx.strokeStyle = `rgba(52, 211, 153, ${0.32 * alphaScale})`;
+        ctx.stroke();
+
+        ctx.beginPath();
+        for (let i = 0; i <= steps; i += 4) {
+          const a = sA[i];
+          const r = Math.max(0.8, 1.5 + (a.z + 1) * 0.75);
+          ctx.moveTo(a.x + r, a.y);
+          ctx.arc(a.x, a.y, r, 0, Math.PI * 2);
+        }
+        ctx.fillStyle = `rgba(229, 192, 123, ${0.46 * alphaScale})`;
+        ctx.fill();
+
+        ctx.beginPath();
+        for (let i = 0; i <= steps; i += 4) {
+          const b = sB[i];
+          const r = Math.max(0.8, 1.5 + (b.z + 1) * 0.75);
+          ctx.moveTo(b.x + r, b.y);
+          ctx.arc(b.x, b.y, r, 0, Math.PI * 2);
+        }
+        ctx.fillStyle = `rgba(110, 231, 183, ${0.46 * alphaScale})`;
+        ctx.fill();
+      }
+
+      // Batched Vertical Morse Telemetry Column
+      function drawVerticalMorse(x, offset, alphaBase, minY = 0) {
+        const mod = ((offset % morseCycleLen) + morseCycleLen) % morseCycleLen;
+        let y = mod - morseCycleLen;
+        const boosted = [];
+        ctx.beginPath();
+        while (y < h + 40) {
+          for (let k = 0; k < MORSE_SEQ.length; k++) {
+            const ch = MORSE_SEQ[k];
+            if (ch === '.' || ch === '-') {
+              const len = ch === '-' ? 13 : 3.2;
+              if (y >= minY && y + len > -10 && y < h + 10) {
+                let boost = 0;
+                if (pointer.active) {
+                  const d = Math.hypot(x - pointer.sx, y - pointer.sy);
+                  if (d < 180) boost = 1 - d / 180;
+                }
+                if (boost > 0.08) {
+                  boosted.push({ y, len, boost });
+                } else {
+                  safeRoundRect(ctx, x - 1.1, y, 2.2, len, 1.1);
+                }
+              }
+              y += len + 7;
+            } else {
+              y += 12;
+            }
+          }
+        }
+        ctx.fillStyle = `rgba(229, 192, 123, ${alphaBase})`;
+        ctx.fill();
+
+        for (const b of boosted) {
+          ctx.beginPath();
+          safeRoundRect(ctx, x - 1.1, b.y, 2.2, b.len, 1.1);
+          ctx.fillStyle = `rgba(229, 192, 123, ${alphaBase + b.boost * 0.58})`;
+          ctx.fill();
+        }
+      }
+
+      const loop = createSafeLoop((now, dt) => {
+        if (!(w > 0 && h > 0)) { resize(); if (!(w > 0 && h > 0)) return; }
+        const motion = getMotionScale();
+        const effDt = dt * motion;
+        simTime += effDt;
+        const t = simTime;
+        const safeScrollY = Math.max(0, scrollY);
+
+        if (pointer.active) {
+          const follow = 1 - Math.exp(-10 * dt);
+          pointer.sx += (pointer.x - pointer.sx) * follow;
+          pointer.sy += (pointer.y - pointer.sy) * follow;
+        }
+
+        ctx.clearRect(0, 0, w, h);
+
+        for (const sp of sonarPings) {
+          if (sp.t0 === null) sp.t0 = now;
+        }
+        while (sonarPings.length && now - sonarPings[0].t0 > 2200) sonarPings.shift();
+
+        // Layer 1: Deep Observatory Starfield
+        for (const s of stars) {
+          const sy = (((s.y - safeScrollY * 0.1) % h) + h) % h;
+          const a = 0.14 + ((Math.sin(t * s.speed + s.phase) + 1) * 0.5) * 0.42;
+          ctx.beginPath();
+          ctx.arc(s.x, sy, s.r, 0, Math.PI * 2);
+          ctx.fillStyle = s.hue === 'gold'
+            ? `rgba(229, 192, 123, ${a})`
+            : (s.hue === 'bio' ? `rgba(110, 231, 183, ${a})` : `rgba(226, 232, 240, ${a * 0.7})`);
+          ctx.fill();
+        }
+
+        // Layer 2: Massive Rotating Golden Astrolabe Behind the Center Column
+        const astroX = w * 0.5;
+        const astroY = h * 0.54 - Math.min(180, safeScrollY * 0.11);
+        const maxR = Math.min(Math.max(w, h) * 0.52, 740);
+        const radii = [maxR * 0.34, maxR * 0.54, maxR * 0.74, maxR * 0.96];
+
+        ctx.save();
+        ctx.translate(astroX, astroY);
+
+        ctx.strokeStyle = 'rgba(229, 192, 123, 0.055)';
+        ctx.lineWidth = 0.8;
+        for (let k = 0; k < 12; k++) {
+          const ang = (k / 12) * Math.PI * 2 + t * 0.012;
+          ctx.beginPath();
+          ctx.moveTo(Math.cos(ang) * radii[0] * 0.5, Math.sin(ang) * radii[0] * 0.5);
+          ctx.lineTo(Math.cos(ang) * radii[3], Math.sin(ang) * radii[3]);
+          ctx.stroke();
+        }
+
+        radii.forEach((r, idx) => {
+          if (!(r > 20)) return;
+          ctx.save();
+          ctx.rotate(t * (idx % 2 === 0 ? 0.028 : -0.022) + safeScrollY * 0.00045 * (idx % 2 === 0 ? 1 : -1));
+          ctx.beginPath();
+          ctx.arc(0, 0, r, 0, Math.PI * 2);
+          ctx.strokeStyle = idx % 2 === 0 ? 'rgba(229, 192, 123, 0.15)' : 'rgba(52, 211, 153, 0.13)';
+          ctx.lineWidth = idx === 1 ? 1.15 : 0.85;
+          if (idx === 2) ctx.setLineDash([6, 10]);
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          if (idx === 1 || idx === 3) {
+            const tickCount = idx === 1 ? 48 : 72;
+            ctx.beginPath();
+            for (let m = 0; m < tickCount; m++) {
+              const a = (m / tickCount) * Math.PI * 2;
+              const len = m % 6 === 0 ? 10 : 4.5;
+              ctx.moveTo(Math.cos(a) * (r - len), Math.sin(a) * (r - len));
+              ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+            }
+            ctx.strokeStyle = idx === 1 ? 'rgba(229, 192, 123, 0.2)' : 'rgba(52, 211, 153, 0.16)';
+            ctx.lineWidth = 0.8;
+            ctx.stroke();
+          }
+
+          ctx.beginPath();
+          ctx.arc(0, 0, r, 0, Math.PI * 0.28);
+          ctx.strokeStyle = idx % 2 === 0 ? 'rgba(229, 192, 123, 0.36)' : 'rgba(110, 231, 183, 0.32)';
+          ctx.lineWidth = 1.6;
+          ctx.stroke();
+          ctx.restore();
+        });
+
+        const nodePositions = [];
+        for (const n of astrolabeNodes) {
+          n.angle += n.speed * effDt;
+          const r = radii[n.ring];
+          if (!(r > 20)) continue;
+          const nx = Math.cos(n.angle) * r;
+          const ny = Math.sin(n.angle) * r;
+          nodePositions.push({ wx: astroX + nx, wy: astroY + ny, hue: n.hue });
+
+          ctx.beginPath();
+          ctx.arc(nx, ny, n.size, 0, Math.PI * 2);
+          ctx.fillStyle = n.hue === 'gold' ? 'rgba(229, 192, 123, 0.72)' : 'rgba(110, 231, 183, 0.72)';
+          ctx.fill();
+          ctx.beginPath();
+          ctx.arc(nx, ny, n.size * 2.5, 0, Math.PI * 2);
+          ctx.strokeStyle = n.hue === 'gold' ? 'rgba(229, 192, 123, 0.22)' : 'rgba(52, 211, 153, 0.22)';
+          ctx.lineWidth = 0.8;
+          ctx.stroke();
+        }
+        ctx.restore();
+
+        // Subtle horizontal hero DNA crown behind "Rio Zelaya"
+        const heroCy = heroBaseCenterY - safeScrollY;
+        if (heroCy > -120 && heroCy < h + 120) {
+          const spanW = Math.min(w * 0.78, 1080);
+          const startX = (w - spanW) * 0.5;
+          const amp = Math.min(54, h * 0.08);
+          const steps = 54;
+          const sA = [], sB = [];
+          for (let i = 0; i <= steps; i++) {
+            const frac = i / steps;
+            const x = startX + frac * spanW;
+            const env = Math.sin(frac * Math.PI);
+            const ang = frac * Math.PI * 4.2 - t * 0.85;
+            sA.push({ x, y: heroCy + Math.sin(ang) * amp * env });
+            sB.push({ x, y: heroCy + Math.sin(ang + Math.PI) * amp * env });
+          }
+          [
+            { pts: sA, col: 'rgba(52, 211, 153, 0.26)' },
+            { pts: sB, col: 'rgba(229, 192, 123, 0.26)' }
+          ].forEach(({ pts, col }) => {
+            ctx.beginPath();
+            pts.forEach((p, idx) => (idx === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)));
+            ctx.strokeStyle = col;
+            ctx.lineWidth = 1.15;
+            ctx.stroke();
+          });
+        }
+
+        // Subtle secondary Lab horizon compass arc
+        const labCy = labBaseCenterY - safeScrollY;
+        if (labCy > -260 && labCy < h + 260) {
+          const labR = Math.min(w * 0.44, 560);
+          if (labR > 60) {
+            ctx.save();
+            ctx.translate(w * 0.5, labCy);
+            ctx.rotate(-t * 0.018);
+            ctx.beginPath();
+            ctx.ellipse(0, 0, labR, labR * 0.36, 0, 0, Math.PI * 2);
+            ctx.strokeStyle = 'rgba(96, 165, 250, 0.13)';
+            ctx.lineWidth = 1;
+            ctx.setLineDash([5, 9]);
+            ctx.stroke();
+            ctx.setLineDash([]);
+            ctx.restore();
+          }
+        }
+
+        // Layer 3: Twin Vertical Flank DNA Helices + Vertical Morse + Coordinates
+        morseOffsetL += 20 * effDt;
+        morseOffsetR -= 20 * effDt;
+
+        const freeWing = Math.max(0, (w - 1120) * 0.5);
+        const showTelemetry = freeWing >= 260;
+        if (freeWing >= 65) {
+          const helixOffset = Math.min(freeWing * 0.5, 220);
+          const helixAmp = Math.min(42, Math.max(20, freeWing * 0.16));
+          drawVerticalHelix(helixOffset, helixAmp, 1, safeScrollY, t, 1.0);
+          drawVerticalHelix(w - helixOffset, helixAmp, -1, safeScrollY, t, 1.0);
+
+          const morseLeftX = Math.max(18, helixOffset - helixAmp - 26);
+          const morseRightX = Math.min(w - 18, (w - helixOffset) + helixAmp + 26);
+          const morseMinY = showTelemetry ? 116 : 0;
+          drawVerticalMorse(morseLeftX, morseOffsetL, 0.28, morseMinY);
+          drawVerticalMorse(morseRightX, morseOffsetR, 0.28, morseMinY);
+
+          if (freeWing >= 150) {
+            const innerL = Math.min(freeWing - 34, helixOffset + helixAmp + 38);
+            const innerR = w - innerL;
+            const railTop = showTelemetry ? 116 : 76;
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.05)';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(innerL, railTop); ctx.lineTo(innerL, h - 24);
+            ctx.moveTo(innerR, railTop); ctx.lineTo(innerR, h - 24);
+            ctx.stroke();
+
+            for (const fg of flankGlyphs) {
+              const fy = (((fg.fracY * h - safeScrollY * 0.22) % h) + h) % h;
+              if (fy < railTop + 10 || fy > h - 30) continue;
+              const a = 0.16 + ((Math.sin(t + fg.phase) + 1) * 0.5) * 0.12;
+              drawHieroglyph(ctx, fg.type, innerL, fy, 11.5, a, fg.type % 2 === 0, 0, false);
+              drawHieroglyph(ctx, (fg.type + 5) % 10, innerR, fy, 11.5, a, fg.type % 2 !== 0, 0, true);
+            }
+
+            if (showTelemetry) {
+              ctx.font = '500 9.5px "JetBrains Mono", monospace';
+              ctx.fillStyle = 'rgba(229, 192, 123, 0.48)';
+              ctx.textAlign = 'left';
+              ctx.fillText('ROSETTA · 30°N 31°E', 24, 96);
+              ctx.fillStyle = 'rgba(110, 231, 183, 0.48)';
+              ctx.textAlign = 'right';
+              ctx.fillText(`DEPTH · ${String(Math.round(safeScrollY)).padStart(4, '0')}PX`, w - 24, 96);
+            }
+          }
+        } else if (w >= 640) {
+          drawVerticalHelix(22, 16, 1, safeScrollY, t, 0.55);
+          drawVerticalHelix(w - 22, 16, -1, safeScrollY, t, 0.55);
+        }
+
+        // Layer 4: Magnetic Warm Rosetta Cursor Lantern + Hidden Carved Glyphs
+        if (pointer.active) {
+          const lanternR = Math.min(300, Math.max(190, w * 0.16));
+          const lg = ctx.createRadialGradient(pointer.sx, pointer.sy, 4, pointer.sx, pointer.sy, lanternR);
+          lg.addColorStop(0, 'rgba(229, 192, 123, 0.16)');
+          lg.addColorStop(0.45, 'rgba(52, 211, 153, 0.06)');
+          lg.addColorStop(1, 'rgba(8, 9, 13, 0)');
+          ctx.fillStyle = lg;
+          ctx.beginPath();
+          ctx.arc(pointer.sx, pointer.sy, lanternR, 0, Math.PI * 2);
+          ctx.fill();
+
+          for (const np of nodePositions) {
+            const d = Math.hypot(np.wx - pointer.sx, np.wy - pointer.sy);
+            if (d < 290) {
+              const s = 1 - d / 290;
+              ctx.beginPath();
+              ctx.moveTo(pointer.sx, pointer.sy);
+              ctx.lineTo(np.wx, np.wy);
+              ctx.strokeStyle = np.hue === 'gold'
+                ? `rgba(229, 192, 123, ${s * 0.28})`
+                : `rgba(110, 231, 183, ${s * 0.28})`;
+              ctx.lineWidth = 0.8;
+              ctx.setLineDash([4, 5]);
+              ctx.stroke();
+              ctx.setLineDash([]);
+            }
+          }
+        }
+
+        const glowLerp = 1 - Math.exp(-9 * dt);
+        for (const g of hiddenGlyphs) {
+          const gy = (((g.y - safeScrollY * 0.18) % g.tileH) + g.tileH) % g.tileH - 60;
+          if (gy < -30 || gy > h + 30) continue;
+
+          let targetGlow = 0;
+          if (pointer.active) {
+            const d = Math.hypot(g.x - pointer.sx, gy - pointer.sy);
+            if (d < 240) targetGlow = Math.pow(1 - d / 240, 1.35);
+          }
+          for (const sp of sonarPings) {
+            const age = Math.max(0, (now - sp.t0) / 1000);
+            const ringR = age * 480;
+            const band = Math.abs(Math.hypot(g.x - sp.x, gy - sp.y) - ringR);
+            if (band < 75) targetGlow = Math.max(targetGlow, (1 - band / 75) * Math.max(0, 1 - age / 2.2));
+          }
+          g.glow += (targetGlow - g.glow) * glowLerp;
+          const alpha = Math.min(0.68, 0.075 + g.glow * 0.6);
+          drawHieroglyph(ctx, g.type, g.x, gy, g.size + g.glow * 2.2, alpha, g.glow > 0.14, g.glow * 0.8, false);
+        }
+
+        // Astronomical Sonar Pings on click
+        for (const sp of sonarPings) {
+          const age = Math.max(0, (now - sp.t0) / 1000);
+          const ringR = age * 480;
+          const a = Math.max(0, 1 - age / 2.2) * 0.44;
+          if (ringR > 0.5 && a > 0.005) {
+            ctx.beginPath();
+            ctx.arc(sp.x, sp.y, ringR, 0, Math.PI * 2);
+            ctx.strokeStyle = `rgba(229, 192, 123, ${a})`;
+            ctx.lineWidth = 1.25;
+            ctx.setLineDash([8, 6]);
+            ctx.stroke();
+            ctx.setLineDash([]);
+          }
+          const r2 = Math.max(0, ringR * 0.72);
+          if (r2 > 0.5 && a > 0.01) {
+            ctx.beginPath();
+            ctx.arc(sp.x, sp.y, r2, 0, Math.PI * 2);
+            ctx.strokeStyle = `rgba(52, 211, 153, ${a * 0.5})`;
+            ctx.lineWidth = 0.85;
+            ctx.stroke();
+          }
+        }
+      }, 'observatoryWorld');
+
+      loop.start();
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) { scrollY = window.scrollY || 0; resize(); loop.resync(); }
+      });
+      window.addEventListener('pageshow', () => {
+        scrollY = window.scrollY || 0; resize(); loop.resync();
+      });
+    })();
+
+    // =========================================================================
+    // 2. HERO MORSE CODE TICKER (RIO ZELAYA)
+    // =========================================================================
+    (function initMorseTicker() {
+      const morseLamp = document.getElementById('morseLamp');
+      const morseReadout = document.getElementById('morseReadout');
+      if (!morseLamp || !morseReadout) return;
 
       const MORSE_MAP = [
         { ch: 'R', code: '.-.' },
@@ -1272,545 +1944,35 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
         { ch: 'Y', code: '-.--' },
         { ch: 'A', code: '.-' }
       ];
-
-      const morseEvents = [];
+      const events = [];
       MORSE_MAP.forEach((item, idx) => {
         for (let i = 0; i < item.code.length; i++) {
-          const sym = item.code[i];
-          morseEvents.push({ on: true, dur: sym === '-' ? 420 : 160, code: item.code, idx });
-          morseEvents.push({ on: false, dur: 150, code: item.code, idx });
+          events.push({ on: true, dur: item.code[i] === '-' ? 420 : 160, code: item.code });
+          events.push({ on: false, dur: 150, code: item.code });
         }
-        morseEvents.push({ on: false, dur: idx === 2 ? 700 : 380, code: item.code, idx });
-      });
-      let mCursor = 0;
-      let mNextAt = 0;
-
-      function traceHieroglyph(type, s) {
-        switch (type % 10) {
-          case 0: // Ankh
-            ctx.beginPath();
-            ctx.ellipse(0, -s * 0.45, Math.max(0.5, s * 0.28), Math.max(0.5, s * 0.36), 0, 0, Math.PI * 2);
-            ctx.moveTo(0, -s * 0.08);
-            ctx.lineTo(0, s * 0.78);
-            ctx.moveTo(-s * 0.45, s * 0.08);
-            ctx.lineTo(s * 0.45, s * 0.08);
-            ctx.stroke();
-            break;
-          case 1: // Eye of Horus
-            ctx.beginPath();
-            ctx.moveTo(-s * 0.65, -s * 0.15);
-            ctx.quadraticCurveTo(0, -s * 0.62, s * 0.68, -s * 0.12);
-            ctx.moveTo(-s * 0.55, 0);
-            ctx.quadraticCurveTo(0, -s * 0.36, s * 0.55, 0);
-            ctx.quadraticCurveTo(0, s * 0.3, -s * 0.55, 0);
-            ctx.stroke();
-            ctx.beginPath();
-            ctx.arc(0, -s * 0.02, Math.max(0.5, s * 0.16), 0, Math.PI * 2);
-            ctx.fill();
-            ctx.beginPath();
-            ctx.moveTo(s * 0.05, s * 0.18);
-            ctx.lineTo(s * 0.05, s * 0.58);
-            ctx.moveTo(-s * 0.12, s * 0.18);
-            ctx.quadraticCurveTo(-s * 0.42, s * 0.55, -s * 0.18, s * 0.68);
-            ctx.stroke();
-            break;
-          case 2: // Djed Pillar
-            ctx.beginPath();
-            ctx.moveTo(-s * 0.28, s * 0.7);
-            ctx.lineTo(-s * 0.18, -s * 0.65);
-            ctx.lineTo(s * 0.18, -s * 0.65);
-            ctx.lineTo(s * 0.28, s * 0.7);
-            ctx.closePath();
-            for (let k = -3; k <= 0; k++) {
-              const yy = k * s * 0.18 - s * 0.08;
-              ctx.moveTo(-s * 0.44, yy);
-              ctx.lineTo(s * 0.44, yy);
-            }
-            ctx.stroke();
-            break;
-          case 3: // Pyramid + Solar Disk
-            ctx.beginPath();
-            ctx.moveTo(0, -s * 0.38);
-            ctx.lineTo(s * 0.62, s * 0.58);
-            ctx.lineTo(-s * 0.62, s * 0.58);
-            ctx.closePath();
-            ctx.stroke();
-            ctx.beginPath();
-            ctx.arc(0, -s * 0.62, Math.max(0.5, s * 0.16), 0, Math.PI * 2);
-            ctx.stroke();
-            break;
-          case 4: // Water Ripples
-            for (let row = -1; row <= 1; row++) {
-              const yy = row * s * 0.32;
-              ctx.beginPath();
-              for (let j = 0; j <= 4; j++) {
-                const xx = -s * 0.6 + j * (s * 0.3);
-                const dy = j % 2 === 0 ? -s * 0.09 : s * 0.09;
-                if (j === 0) ctx.moveTo(xx, yy + dy);
-                else ctx.lineTo(xx, yy + dy);
-              }
-              ctx.stroke();
-            }
-            break;
-          case 5: // Shen Ring
-            ctx.beginPath();
-            ctx.arc(0, -s * 0.08, Math.max(0.5, s * 0.44), 0, Math.PI * 2);
-            ctx.moveTo(-s * 0.52, s * 0.42);
-            ctx.lineTo(s * 0.52, s * 0.42);
-            ctx.stroke();
-            ctx.beginPath();
-            ctx.arc(0, -s * 0.08, Math.max(0.5, s * 0.12), 0, Math.PI * 2);
-            ctx.fill();
-            break;
-          case 6: // Sacred Scarab
-            ctx.beginPath();
-            ctx.ellipse(0, s * 0.05, Math.max(0.5, s * 0.34), Math.max(0.5, s * 0.48), 0, 0, Math.PI * 2);
-            ctx.moveTo(0, -s * 0.42);
-            ctx.lineTo(0, s * 0.52);
-            ctx.moveTo(-s * 0.34, -s * 0.06);
-            ctx.lineTo(s * 0.34, -s * 0.06);
-            ctx.moveTo(-s * 0.56, -s * 0.25);
-            ctx.lineTo(-s * 0.32, -s * 0.1);
-            ctx.moveTo(s * 0.56, -s * 0.25);
-            ctx.lineTo(s * 0.32, -s * 0.1);
-            ctx.moveTo(-s * 0.52, s * 0.32);
-            ctx.lineTo(-s * 0.3, s * 0.2);
-            ctx.moveTo(s * 0.52, s * 0.32);
-            ctx.lineTo(s * 0.3, s * 0.2);
-            ctx.stroke();
-            ctx.beginPath();
-            ctx.arc(0, -s * 0.62, Math.max(0.5, s * 0.13), 0, Math.PI * 2);
-            ctx.stroke();
-            break;
-          case 7: // Lotus
-            ctx.beginPath();
-            ctx.moveTo(0, s * 0.68);
-            ctx.lineTo(0, -s * 0.52);
-            ctx.moveTo(0, s * 0.1);
-            ctx.quadraticCurveTo(-s * 0.55, -s * 0.05, -s * 0.42, -s * 0.55);
-            ctx.quadraticCurveTo(-s * 0.15, -s * 0.35, 0, -s * 0.52);
-            ctx.moveTo(0, s * 0.1);
-            ctx.quadraticCurveTo(s * 0.55, -s * 0.05, s * 0.42, -s * 0.55);
-            ctx.quadraticCurveTo(s * 0.15, -s * 0.35, 0, -s * 0.52);
-            ctx.stroke();
-            break;
-          case 8: // Winged Sun Disk
-            ctx.beginPath();
-            ctx.arc(0, 0, Math.max(0.5, s * 0.2), 0, Math.PI * 2);
-            ctx.moveTo(-s * 0.22, -s * 0.04);
-            ctx.quadraticCurveTo(-s * 0.55, -s * 0.28, -s * 0.78, -s * 0.08);
-            ctx.quadraticCurveTo(-s * 0.52, s * 0.14, -s * 0.22, s * 0.08);
-            ctx.moveTo(s * 0.22, -s * 0.04);
-            ctx.quadraticCurveTo(s * 0.55, -s * 0.28, s * 0.78, -s * 0.08);
-            ctx.quadraticCurveTo(s * 0.52, s * 0.14, s * 0.22, s * 0.08);
-            ctx.stroke();
-            break;
-          case 9: // Cartouche Tablet
-            ctx.beginPath();
-            safeRoundRect(ctx, -s * 0.3, -s * 0.62, s * 0.6, s * 1.12, s * 0.3);
-            ctx.moveTo(-s * 0.42, s * 0.56);
-            ctx.lineTo(s * 0.42, s * 0.56);
-            ctx.stroke();
-            ctx.beginPath();
-            ctx.arc(0, -s * 0.22, Math.max(0.5, s * 0.08), 0, Math.PI * 2);
-            ctx.fill();
-            ctx.beginPath();
-            ctx.moveTo(-s * 0.14, s * 0.12);
-            ctx.lineTo(s * 0.14, s * 0.12);
-            ctx.stroke();
-            break;
-        }
-      }
-
-      function drawHieroglyph(type, x, y, s, alpha, isGold, glowStrength) {
-        if (!(s > 0.5 && alpha > 0.005)) return;
-        ctx.save();
-        ctx.translate(x, y);
-        ctx.lineCap = 'round';
-        ctx.lineJoin = 'round';
-
-        // Fast GPU-friendly outer bloom pass (avoids Safari shadowBlur stalls)
-        if (glowStrength > 0.25) {
-          ctx.strokeStyle = `rgba(229, 192, 123, ${Math.min(0.32, glowStrength * 0.28)})`;
-          ctx.fillStyle = ctx.strokeStyle;
-          ctx.lineWidth = 4.2 * glowStrength + 1.4;
-          traceHieroglyph(type, s);
-        }
-
-        ctx.strokeStyle = isGold
-          ? `rgba(229, 192, 123, ${alpha})`
-          : `rgba(218, 206, 184, ${alpha})`;
-        ctx.fillStyle = ctx.strokeStyle;
-        ctx.lineWidth = isGold ? 1.25 : 0.95;
-        traceHieroglyph(type, s);
-        ctx.restore();
-      }
-
-      const glyphs = [];
-      const cells = [];
-      const morseTracks = [];
-      const MORSE_STREAM = '.-. .. ---   --.. . .-.. .- -.-- .-   ';
-      let morseCycleLen = 0;
-      for (let k = 0; k < MORSE_STREAM.length; k++) {
-        const ch = MORSE_STREAM[k];
-        morseCycleLen += ch === '-' ? 21 : (ch === '.' ? 10.5 : 12);
-      }
-
-      function layoutGlyphs() {
-        glyphs.length = 0;
-        const cols = Math.max(6, Math.floor(w / 108));
-        const rows = 4;
-        const rx = Math.max(1, w * 0.24);
-        const ry = Math.max(1, h * 0.32);
-        const padTop = h * 0.16;
-        const usableH = h * 0.68;
-        for (let c = 0; c < cols; c++) {
-          for (let r = 0; r < rows; r++) {
-            const gx = ((c + 0.5) / cols) * w;
-            const gy = padTop + ((r + 0.5) / rows) * usableH;
-            const centerDist = Math.hypot((gx - w * 0.5) / rx, (gy - h * 0.5) / ry);
-            glyphs.push({
-              x: gx + ((r % 2) * 18 - 9),
-              y: gy + ((c % 2) * 10 - 5),
-              type: (c * 3 + r * 7) % 10,
-              size: 11 + ((c + r) % 3) * 2.5,
-              baseAlpha: centerDist < 1 ? 0.1 : 0.2,
-              glow: 0,
-              phase: Math.random() * Math.PI * 2
-            });
-          }
-        }
-      }
-
-      function initCells() {
-        cells.length = 0;
-        for (let i = 0; i < 26; i++) {
-          cells.push({
-            x: Math.random() * w,
-            y: Math.random() * h,
-            vx: (Math.random() - 0.5) * 14.4,
-            vy: (Math.random() - 0.5) * 10.8,
-            r: 4 + Math.random() * 9,
-            phase: Math.random() * Math.PI * 2,
-            hue: i % 3 === 0 ? 'gold' : 'bio'
-          });
-        }
-      }
-
-      function updateMorseTracks() {
-        const trackY = [h * 0.22, h * 0.5, h * 0.78];
-        if (morseTracks.length === 3) {
-          for (let idx = 0; idx < 3; idx++) morseTracks[idx].y = trackY[idx];
-          return;
-        }
-        morseTracks.length = 0;
-        trackY.forEach((y, idx) => {
-          morseTracks.push({
-            y,
-            offset: idx * 240,
-            speed: idx === 1 ? 25.2 : (idx === 0 ? 16.8 : -19.2),
-            stream: MORSE_STREAM
-          });
-        });
-      }
-
-      function resize() {
-        const rect = canvas.getBoundingClientRect();
-        const nextW = rect.width;
-        const nextH = rect.height;
-        const nextDpr = Math.min(window.devicePixelRatio || 1, 2);
-        if (!(nextW > 0 && nextH > 0)) return;
-
-        const sameDims = Math.abs(nextW - w) < 1 && Math.abs(nextH - h) < 1 && nextDpr === dpr;
-        if (sameDims && glyphs.length > 0) return;
-
-        const prevW = w;
-        const prevH = h;
-        w = nextW;
-        h = nextH;
-        dpr = nextDpr;
-
-        canvas.width = Math.max(1, Math.round(w * dpr));
-        canvas.height = Math.max(1, Math.round(h * dpr));
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-        layoutGlyphs();
-        if (cells.length === 0) {
-          initCells();
-        } else if (prevW > 0 && prevH > 0) {
-          const sx = w / prevW;
-          const sy = h / prevH;
-          for (const c of cells) {
-            c.x *= sx;
-            c.y *= sy;
-          }
-        }
-        updateMorseTracks();
-      }
-
-      hero.addEventListener('pointermove', (e) => {
-        const rect = canvas.getBoundingClientRect();
-        if (!(rect.width > 0 && rect.height > 0)) return;
-        pointer.x = e.clientX - rect.left;
-        pointer.y = e.clientY - rect.top;
-        pointer.active = true;
-      }, { passive: true });
-      hero.addEventListener('pointerleave', () => { pointer.active = false; });
-      hero.addEventListener('pointercancel', () => { pointer.active = false; });
-      hero.addEventListener('pointerup', (e) => {
-        if (e.pointerType && e.pointerType !== 'mouse') pointer.active = false;
-      });
-      hero.addEventListener('click', (e) => {
-        const rect = canvas.getBoundingClientRect();
-        if (!(rect.width > 0 && rect.height > 0)) return;
-        // t0 is stamped lazily inside tick(now) using rAF's clock so age is NEVER negative
-        pulses.push({ x: e.clientX - rect.left, y: e.clientY - rect.top, t0: null });
-        if (pulses.length > 4) pulses.shift();
+        events.push({ on: false, dur: idx === 2 ? 700 : 380, code: item.code });
       });
 
-      observeCanvasSize(hero, resize);
-      resize();
-
-      let simTime = 0;
-
-      const loop = createSafeLoop((now, dt) => {
-        if (!(w > 0 && h > 0)) {
-          resize();
-          if (!(w > 0 && h > 0)) return;
+      let cursor = 0;
+      let nextAt = 0;
+      const loop = createSafeLoop((now) => {
+        if (nextAt === 0 || now - nextAt > 2000) nextAt = now;
+        if (now >= nextAt) {
+          const ev = events[cursor];
+          morseLamp.classList.toggle('lit', ev.on);
+          morseReadout.textContent = ev.code;
+          nextAt = now + ev.dur;
+          cursor = (cursor + 1) % events.length;
         }
-
-        const motion = getMotionScale();
-        const effDt = dt * motion;
-        simTime += effDt;
-        const t = simTime;
-
-        ctx.clearRect(0, 0, w, h);
-
-        // Stamp newly clicked pulses on rAF's exact monotonic clock
-        for (const p of pulses) {
-          if (p.t0 === null) p.t0 = now;
-        }
-
-        if (morseLamp && morseReadout) {
-          if (mNextAt === 0 || now - mNextAt > 2000) {
-            mNextAt = now;
-          }
-          if (now >= mNextAt) {
-            const ev = morseEvents[mCursor];
-            morseLamp.classList.toggle('lit', ev.on);
-            morseReadout.textContent = ev.code;
-            mNextAt = now + ev.dur;
-            mCursor = (mCursor + 1) % morseEvents.length;
-          }
-        }
-
-        while (pulses.length && now - pulses[0].t0 > 1900) pulses.shift();
-
-        // A. DNA Double Helix
-        const cy = h * 0.52;
-        const amp = Math.min(72, h * 0.22);
-        const steps = 64;
-        const strandA = [];
-        const strandB = [];
-
-        for (let i = 0; i <= steps; i++) {
-          const frac = i / steps;
-          const x = frac * w;
-          const angle = frac * Math.PI * 4.4 - t * 0.85;
-          let bend = 0;
-          if (pointer.active) {
-            const d = Math.hypot(x - pointer.x, cy - pointer.y);
-            if (d < 220) bend = (1 - d / 220) * ((pointer.y - cy) * 0.28);
-          }
-          strandA.push({ x, y: cy + Math.sin(angle) * amp + bend, z: Math.cos(angle) });
-          strandB.push({ x, y: cy + Math.sin(angle + Math.PI) * amp + bend, z: -Math.cos(angle) });
-        }
-
-        for (let i = 2; i < steps; i += 2) {
-          const a = strandA[i];
-          const b = strandB[i];
-          const depthAlpha = 0.09 + Math.abs(a.z) * 0.1;
-          ctx.beginPath();
-          ctx.moveTo(a.x, a.y);
-          ctx.lineTo(b.x, b.y);
-          ctx.strokeStyle = i % 4 === 0
-            ? `rgba(214, 179, 106, ${depthAlpha})`
-            : `rgba(52, 211, 153, ${depthAlpha})`;
-          ctx.lineWidth = 0.8;
-          ctx.setLineDash(i % 6 === 0 ? [3, 4] : [8, 4]);
-          ctx.stroke();
-          ctx.setLineDash([]);
-        }
-
-        function strokeStrand(pts, color) {
-          ctx.beginPath();
-          pts.forEach((p, idx) => {
-            if (idx === 0) ctx.moveTo(p.x, p.y);
-            else ctx.lineTo(p.x, p.y);
-          });
-          ctx.strokeStyle = color;
-          ctx.lineWidth = 1.15;
-          ctx.stroke();
-        }
-        strokeStrand(strandA, 'rgba(52, 211, 153, 0.24)');
-        strokeStrand(strandB, 'rgba(214, 179, 106, 0.24)');
-
-        for (let i = 0; i <= steps; i += 4) {
-          const a = strandA[i];
-          const b = strandB[i];
-          ctx.beginPath();
-          ctx.arc(a.x, a.y, Math.max(0.5, 1.5 + (a.z + 1) * 0.7), 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(110, 231, 183, ${0.18 + (a.z + 1) * 0.18})`;
-          ctx.fill();
-          ctx.beginPath();
-          ctx.arc(b.x, b.y, Math.max(0.5, 1.5 + (b.z + 1) * 0.7), 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(229, 192, 123, ${0.18 + (b.z + 1) * 0.18})`;
-          ctx.fill();
-        }
-
-        // B. Living Cells & Filaments
-        for (let i = 0; i < cells.length; i++) {
-          const c = cells[i];
-          c.x += c.vx * effDt;
-          c.y += c.vy * effDt;
-          if (c.x < -30) c.x = w + 30;
-          if (c.x > w + 30) c.x = -30;
-          if (c.y < -30) c.y = h + 30;
-          if (c.y > h + 30) c.y = -30;
-
-          let excite = 0;
-          if (pointer.active) {
-            const d = Math.hypot(c.x - pointer.x, c.y - pointer.y);
-            if (d < 160) {
-              excite = 1 - d / 160;
-              const pull = Math.min(0.25, 0.24 * effDt * excite);
-              c.x += (pointer.x - c.x) * pull;
-              c.y += (pointer.y - c.y) * pull;
-            }
-          }
-
-          for (let j = i + 1; j < cells.length; j++) {
-            const o = cells[j];
-            const dist = Math.hypot(c.x - o.x, c.y - o.y);
-            if (dist < 115) {
-              const a = (1 - dist / 115) * (0.08 + excite * 0.14);
-              ctx.beginPath();
-              ctx.moveTo(c.x, c.y);
-              ctx.lineTo(o.x, o.y);
-              ctx.strokeStyle = `rgba(110, 231, 183, ${a})`;
-              ctx.lineWidth = 0.7;
-              ctx.stroke();
-            }
-          }
-
-          const pulseR = Math.max(1.5, c.r + Math.sin(t * 1.6 + c.phase) * 1.4 + excite * 3);
-          ctx.beginPath();
-          ctx.arc(c.x, c.y, pulseR, 0, Math.PI * 2);
-          ctx.strokeStyle = c.hue === 'gold'
-            ? `rgba(229, 192, 123, ${0.12 + excite * 0.35})`
-            : `rgba(52, 211, 153, ${0.11 + excite * 0.35})`;
-          ctx.lineWidth = 0.85;
-          ctx.stroke();
-
-          ctx.beginPath();
-          ctx.arc(c.x, c.y, Math.max(1.4, pulseR * 0.25), 0, Math.PI * 2);
-          ctx.fillStyle = c.hue === 'gold'
-            ? `rgba(229, 192, 123, ${0.25 + excite * 0.5})`
-            : `rgba(110, 231, 183, ${0.24 + excite * 0.5})`;
-          ctx.fill();
-        }
-
-        // C. Morse Streams (exact cycle length + seamless bidirectional modulo)
-        for (const tr of morseTracks) {
-          tr.offset += tr.speed * effDt;
-          const mod = ((tr.offset % morseCycleLen) + morseCycleLen) % morseCycleLen;
-          let x = mod - morseCycleLen;
-          while (x < w + 60) {
-            for (let k = 0; k < tr.stream.length; k++) {
-              const ch = tr.stream[k];
-              if (ch === '.' || ch === '-') {
-                const len = ch === '-' ? 14 : 3.5;
-                if (x + len > -20 && x < w + 20) {
-                  let boost = 0;
-                  if (pointer.active) {
-                    const d = Math.hypot(x - pointer.x, tr.y - pointer.y);
-                    if (d < 150) boost = 1 - d / 150;
-                  }
-                  ctx.fillStyle = boost > 0.2
-                    ? `rgba(229, 192, 123, ${0.32 + boost * 0.62})`
-                    : `rgba(214, 179, 106, 0.22)`;
-                  ctx.beginPath();
-                  safeRoundRect(ctx, x, tr.y - 1.1, len, 2.2, 1.1);
-                  ctx.fill();
-                }
-                x += len + 7;
-              } else {
-                x += 12;
-              }
-            }
-          }
-        }
-
-        // D. Pharaoh Hieroglyphs
-        const glowLerp = 1 - Math.exp(-8.5 * dt);
-        for (const g of glyphs) {
-          let targetGlow = 0;
-          if (pointer.active) {
-            const d = Math.hypot(g.x - pointer.x, g.y - pointer.y);
-            if (d < 175) targetGlow = Math.pow(1 - d / 175, 1.5);
-          }
-          for (const p of pulses) {
-            const age = Math.max(0, (now - p.t0) / 1000);
-            const ringR = age * 380;
-            const d = Math.hypot(g.x - p.x, g.y - p.y);
-            const band = Math.abs(d - ringR);
-            if (band < 60) {
-              targetGlow = Math.max(targetGlow, (1 - band / 60) * Math.max(0, 1 - age / 1.9));
-            }
-          }
-          g.glow += (targetGlow - g.glow) * glowLerp;
-
-          const breath = Math.sin(t * 0.9 + g.phase) * 0.03;
-          const alpha = Math.min(0.95, Math.max(0.05, g.baseAlpha + breath + g.glow * 0.76));
-          const isGold = g.glow > 0.18;
-          drawHieroglyph(g.type, g.x, g.y, g.size + (g.glow > 0.25 ? g.glow * 2.5 : 0), alpha, isGold, g.glow);
-        }
-
-        // E. Click Pulse Rings (strictly guarded positive radius)
-        for (const p of pulses) {
-          const age = Math.max(0, (now - p.t0) / 1000);
-          const ringR = age * 380;
-          const a = Math.max(0, 1 - age / 1.9) * 0.35;
-          if (ringR > 0.5 && a > 0.005) {
-            ctx.beginPath();
-            ctx.arc(p.x, p.y, ringR, 0, Math.PI * 2);
-            ctx.strokeStyle = `rgba(229, 192, 123, ${a})`;
-            ctx.lineWidth = 1.2;
-            ctx.setLineDash([6, 6]);
-            ctx.stroke();
-            ctx.setLineDash([]);
-          }
-        }
-      }, 'heroField');
+      }, 'morseTicker');
 
       loop.start();
-
-      document.addEventListener('visibilitychange', () => {
-        if (!document.hidden) {
-          mNextAt = 0;
-          resize();
-          loop.resync();
-        }
-      });
-      window.addEventListener('pageshow', () => {
-        mNextAt = 0;
-        resize();
-        loop.resync();
-      });
+      document.addEventListener('visibilitychange', () => { if (!document.hidden) { nextAt = 0; loop.resync(); } });
+      window.addEventListener('pageshow', () => { nextAt = 0; loop.resync(); });
     })();
 
     // =========================================================================
-    // 2. COMPLAINTSIGNAL INTERACTIVE CFPB × BTC CHART
+    // 3. COMPLAINTSIGNAL INTERACTIVE CFPB × BTC CHART (CALM SMOOTH GREEN DOT)
     // =========================================================================
     (function initComplaintChart() {
       const canvas = document.getElementById('complaintCanvas');
@@ -1820,7 +1982,6 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
       if (!ctx) return;
 
       let w = 0, h = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
-
       const data = [
         { label: '21 Q2', btc: 35.0, complaints: 310, event: null },
         { label: '21 Q3', btc: 43.8, complaints: 360, event: null },
@@ -1844,6 +2005,12 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
 
       let hoverIdx = -1;
       let sweepPhase = 0;
+      let isVisible = true;
+      if (typeof IntersectionObserver === 'function') {
+        new IntersectionObserver((entries) => {
+          isVisible = entries[0] ? entries[0].isIntersecting : true;
+        }, { rootMargin: '120px' }).observe(canvas);
+      }
 
       function getDefaultReadout() {
         return w > 0 && w < 420 ? '21,480 COMPLAINTS' : '21,480 COMPLAINTS · HOVER CHART';
@@ -1887,13 +2054,27 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
       observeCanvasSize(canvas.parentElement || canvas, resize);
       resize();
 
-      const loop = createSafeLoop((now, dt) => {
-        if (!(w > 60 && h > 90)) {
-          resize();
-          if (!(w > 60 && h > 90)) return;
-        }
+      function evalCurvePoint(pts, phase) {
+        const n = pts.length;
+        const scaled = Math.max(0, Math.min(n - 0.0001, phase * n));
+        const seg = Math.floor(scaled);
+        const s = scaled - seg;
+        const mid = (a, b) => ({ x: (a.x + b.x) * 0.5, y: (a.y + b.y) * 0.5 });
+        const p0 = seg === 0 ? pts[0] : mid(pts[seg - 1], pts[seg]);
+        const pc = pts[seg];
+        const p2 = seg === n - 1 ? pts[n - 1] : mid(pts[seg], pts[seg + 1]);
+        const inv = 1 - s;
+        return {
+          x: inv * inv * p0.x + 2 * inv * s * pc.x + s * s * p2.x,
+          y: inv * inv * p0.y + 2 * inv * s * pc.y + s * s * p2.y
+        };
+      }
 
-        sweepPhase = (sweepPhase + dt * 0.5 * getMotionScale()) % 1;
+      const loop = createSafeLoop((now, dt) => {
+        if (!isVisible) return;
+        if (!(w > 60 && h > 90)) { resize(); if (!(w > 60 && h > 90)) return; }
+        // Calm ~8.3 second continuous glide across the full BTC curve
+        sweepPhase = (sweepPhase + dt * 0.12 * getMotionScale()) % 1;
         ctx.clearRect(0, 0, w, h);
 
         const padL = 24, padR = 24, padT = 56, padB = 28;
@@ -1905,7 +2086,7 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
         const maxComp = 1650;
         const maxBtc = 122;
 
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.045)';
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.05)';
         ctx.lineWidth = 1;
         for (let g = 0; g <= 3; g++) {
           const gy = padT + (chartH / 3) * g;
@@ -1960,8 +2141,7 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
           if (i === 0) ctx.lineTo(p.x, p.y);
           else {
             const prev = pts[i - 1];
-            const mx = (prev.x + p.x) / 2;
-            ctx.quadraticCurveTo(prev.x, prev.y, mx, (prev.y + p.y) / 2);
+            ctx.quadraticCurveTo(prev.x, prev.y, (prev.x + p.x) / 2, (prev.y + p.y) / 2);
           }
         });
         ctx.lineTo(pts[pts.length - 1].x, pts[pts.length - 1].y);
@@ -1978,8 +2158,7 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
           if (i === 0) ctx.moveTo(p.x, p.y);
           else {
             const prev = pts[i - 1];
-            const mx = (prev.x + p.x) / 2;
-            ctx.quadraticCurveTo(prev.x, prev.y, mx, (prev.y + p.y) / 2);
+            ctx.quadraticCurveTo(prev.x, prev.y, (prev.x + p.x) / 2, (prev.y + p.y) / 2);
           }
         });
         ctx.lineTo(pts[pts.length - 1].x, pts[pts.length - 1].y);
@@ -1987,9 +2166,7 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
         ctx.lineWidth = 1.75;
         ctx.stroke();
 
-        const activeIdx = hoverIdx >= 0 ? hoverIdx : Math.floor(sweepPhase * pts.length) % pts.length;
-        const ap = pts[activeIdx];
-
+        const ap = hoverIdx >= 0 ? pts[hoverIdx] : evalCurvePoint(pts, sweepPhase);
         if (hoverIdx >= 0) {
           ctx.strokeStyle = 'rgba(255, 255, 255, 0.22)';
           ctx.setLineDash([3, 3]);
@@ -2002,23 +2179,22 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
         }
 
         ctx.beginPath();
+        ctx.arc(ap.x, ap.y, hoverIdx >= 0 ? 11 : 8.5, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(52, 211, 153, 0.24)';
+        ctx.fill();
+        ctx.beginPath();
         ctx.arc(ap.x, ap.y, hoverIdx >= 0 ? 4.5 : 3.2, 0, Math.PI * 2);
         ctx.fillStyle = '#34d399';
-        ctx.shadowColor = 'rgba(52, 211, 153, 0.9)';
-        ctx.shadowBlur = 12;
         ctx.fill();
-        ctx.shadowBlur = 0;
       }, 'complaintCanvas');
 
       loop.start();
-      document.addEventListener('visibilitychange', () => {
-        if (!document.hidden) { resize(); loop.resync(); }
-      });
+      document.addEventListener('visibilitychange', () => { if (!document.hidden) { resize(); loop.resync(); } });
       window.addEventListener('pageshow', () => { resize(); loop.resync(); });
     })();
 
     // =========================================================================
-    // 3. PATENTRADAR INTERACTIVE 3D GEODESIC ICOSAHEDRON + ORBITAL RADAR
+    // 4. PATENTRADAR INTERACTIVE 3D GEODESIC ICOSAHEDRON + ORBITAL RADAR
     // =========================================================================
     (function initPatentRadar() {
       const canvas = document.getElementById('patentCanvas');
@@ -2028,7 +2204,6 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
       if (!ctx) return;
 
       let w = 0, h = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
-
       const phi = (1 + Math.sqrt(5)) / 2;
       const rawVerts = [
         [-1,  phi, 0], [ 1,  phi, 0], [-1, -phi, 0], [ 1, -phi, 0],
@@ -2042,11 +2217,7 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
       const edges = [];
       for (let i = 0; i < rawVerts.length; i++) {
         for (let j = i + 1; j < rawVerts.length; j++) {
-          const d = Math.hypot(
-            rawVerts[i][0] - rawVerts[j][0],
-            rawVerts[i][1] - rawVerts[j][1],
-            rawVerts[i][2] - rawVerts[j][2]
-          );
+          const d = Math.hypot(rawVerts[i][0] - rawVerts[j][0], rawVerts[i][1] - rawVerts[j][1], rawVerts[i][2] - rawVerts[j][2]);
           if (d < 1.15) edges.push([i, j]);
         }
       }
@@ -2058,13 +2229,18 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
         { vert: 9, id: 'KSC-14802', field: 'ROBOTICS' }
       ];
 
-      let targetTiltX = 0, targetTiltY = 0;
-      let tiltX = 0, tiltY = 0;
-      let rotY = 0;
-      let activePatent = 0;
-      let sweepAngle = 0;
-      let pingPhase = 0;
-      let lastCycle = 0;
+      let targetTiltX = 0, targetTiltY = 0, tiltX = 0, tiltY = 0, rotY = 0;
+      let activePatent = 0, sweepAngle = 0, pingPhase = 0, lastCycle = 0;
+      let isVisible = true;
+      if (typeof IntersectionObserver === 'function') {
+        new IntersectionObserver((entries) => {
+          isVisible = entries[0] ? entries[0].isIntersecting : true;
+        }, { rootMargin: '120px' }).observe(canvas);
+      }
+
+      function formatPatentReadout(p) {
+        return w > 0 && w < 420 ? `${p.id} · ${p.field}` : `LOCKED: ${p.id} · ${p.field}`;
+      }
 
       canvas.addEventListener('pointermove', (e) => {
         const rect = canvas.getBoundingClientRect();
@@ -2076,14 +2252,9 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
           targetTiltX = -Math.max(-1, Math.min(1, ny)) * 0.65;
         }
       }, { passive: true });
-
       function resetTilt() { targetTiltX = 0; targetTiltY = 0; }
       canvas.addEventListener('pointerleave', resetTilt);
       canvas.addEventListener('pointercancel', resetTilt);
-
-      function formatPatentReadout(p) {
-        return w > 0 && w < 420 ? `${p.id} · ${p.field}` : `LOCKED: ${p.id} · ${p.field}`;
-      }
 
       function resize() {
         const rect = canvas.getBoundingClientRect();
@@ -2112,11 +2283,8 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
       }
 
       const loop = createSafeLoop((now, dt) => {
-        if (!(w > 40 && h > 40)) {
-          resize();
-          if (!(w > 40 && h > 40)) return;
-        }
-
+        if (!isVisible) return;
+        if (!(w > 40 && h > 40)) { resize(); if (!(w > 40 && h > 40)) return; }
         const motion = getMotionScale();
         ctx.clearRect(0, 0, w, h);
         const cx = w * 0.5;
@@ -2132,21 +2300,12 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
         if (now - lastCycle > 2800) {
           lastCycle = now;
           activePatent = (activePatent + 1) % patentNodes.length;
-          const p = patentNodes[activePatent];
-          if (readout) readout.textContent = formatPatentReadout(p);
+          if (readout) readout.textContent = formatPatentReadout(patentNodes[activePatent]);
         }
 
         for (let r = 1; r <= 3; r++) {
           ctx.beginPath();
-          ctx.ellipse(
-            cx,
-            cy,
-            Math.max(1, scale * (0.65 + r * 0.38)),
-            Math.max(1, scale * (0.28 + r * 0.16)),
-            -0.14,
-            0,
-            Math.PI * 2
-          );
+          ctx.ellipse(cx, cy, Math.max(1, scale * (0.65 + r * 0.38)), Math.max(1, scale * (0.28 + r * 0.16)), -0.14, 0, Math.PI * 2);
           ctx.strokeStyle = `rgba(96, 165, 250, ${0.1 - r * 0.022})`;
           ctx.lineWidth = 1;
           ctx.stroke();
@@ -2163,13 +2322,9 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
         ctx.stroke();
         ctx.restore();
 
-        const ax = 0.38 + tiltX;
-        const ay = rotY + tiltY;
-        const projected = rawVerts.map(v => project(v, ax, ay, scale, cx, cy));
-
+        const projected = rawVerts.map(v => project(v, 0.38 + tiltX, rotY + tiltY, scale, cx, cy));
         for (const [i, j] of edges) {
-          const a = projected[i];
-          const b = projected[j];
+          const a = projected[i], b = projected[j];
           const depth = ((a.z + b.z) * 0.5 + 1) * 0.5;
           ctx.beginPath();
           ctx.moveTo(a.x, a.y);
@@ -2178,7 +2333,6 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
           ctx.lineWidth = 0.8 + depth * 0.6;
           ctx.stroke();
         }
-
         for (let i = 0; i < projected.length; i++) {
           const p = projected[i];
           const depth = (p.z + 1) * 0.5;
@@ -2198,12 +2352,13 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
         ctx.stroke();
 
         ctx.beginPath();
+        ctx.arc(np.x, np.y, 10.5, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(96, 165, 250, 0.24)';
+        ctx.fill();
+        ctx.beginPath();
         ctx.arc(np.x, np.y, 3.8, 0, Math.PI * 2);
         ctx.fillStyle = '#93c5fd';
-        ctx.shadowColor = 'rgba(96, 165, 250, 0.95)';
-        ctx.shadowBlur = 12;
         ctx.fill();
-        ctx.shadowBlur = 0;
 
         ctx.font = '500 9.5px "JetBrains Mono", monospace';
         ctx.fillStyle = 'rgba(226, 232, 240, 0.86)';
@@ -2213,14 +2368,12 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
       }, 'patentCanvas');
 
       loop.start();
-      document.addEventListener('visibilitychange', () => {
-        if (!document.hidden) { lastCycle = 0; resize(); loop.resync(); }
-      });
+      document.addEventListener('visibilitychange', () => { if (!document.hidden) { lastCycle = 0; resize(); loop.resync(); } });
       window.addEventListener('pageshow', () => { lastCycle = 0; resize(); loop.resync(); });
     })();
 
     // =========================================================================
-    // 4. COMING SOON STARRY MODAL + ONE-CLICK EMAIL COPY
+    // 5. OPAQUE STARRY COMING SOON MODAL + ONE-CLICK EMAIL COPY
     // =========================================================================
     (function initModalAndFooter() {
       const modal = document.getElementById('labModal');
@@ -2229,10 +2382,7 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
       const modalClose = document.getElementById('modalClose');
       const starsCanvas = document.getElementById('modalStars');
       const sctx = starsCanvas ? starsCanvas.getContext('2d') : null;
-      let stars = [];
-      let sw = 0, sh = 0;
-      let lastTrigger = null;
-      let lastInputWasKeyboard = false;
+      let stars = [], sw = 0, sh = 0, lastTrigger = null, lastInputWasKeyboard = false;
 
       window.addEventListener('keydown', () => { lastInputWasKeyboard = true; }, true);
       window.addEventListener('pointerdown', () => { lastInputWasKeyboard = false; }, true);
@@ -2262,8 +2412,7 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
         const motion = getMotionScale();
         for (const s of stars) {
           s.phase += s.speed * dt * motion;
-          const a = 0.2 + ((Math.sin(s.phase) + 1) * 0.5) * 0.65;
-          sctx.globalAlpha = a;
+          sctx.globalAlpha = 0.2 + ((Math.sin(s.phase) + 1) * 0.5) * 0.65;
           sctx.fillStyle = s.color;
           sctx.beginPath();
           sctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
@@ -2282,11 +2431,8 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
         document.body.style.overflow = 'hidden';
         setupStars();
         starLoop.start();
-        if (lastInputWasKeyboard && modalClose) {
-          modalClose.focus({ preventScroll: true });
-        } else {
-          modal.focus({ preventScroll: true });
-        }
+        if (lastInputWasKeyboard && modalClose) modalClose.focus({ preventScroll: true });
+        else modal.focus({ preventScroll: true });
       }
 
       function closeModal() {
@@ -2295,9 +2441,7 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
         modal.setAttribute('aria-hidden', 'true');
         document.body.style.overflow = '';
         starLoop.stop();
-        if (lastTrigger && typeof lastTrigger.focus === 'function') {
-          lastTrigger.focus({ preventScroll: true });
-        }
+        if (lastTrigger && typeof lastTrigger.focus === 'function') lastTrigger.focus({ preventScroll: true });
       }
 
       window.addEventListener('resize', () => {
@@ -2305,20 +2449,12 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
       }, { passive: true });
 
       document.querySelectorAll('.lab-card').forEach(btn => {
-        btn.addEventListener('click', () => {
-          openModal(btn.dataset.project, btn.dataset.desc, btn);
-        });
+        btn.addEventListener('click', () => openModal(btn.dataset.project, btn.dataset.desc, btn));
       });
 
       if (modalClose) modalClose.addEventListener('click', closeModal);
-      if (modal) {
-        modal.addEventListener('click', (e) => {
-          if (e.target === modal) closeModal();
-        });
-      }
-      window.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && modal && modal.classList.contains('open')) closeModal();
-      });
+      if (modal) modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+      window.addEventListener('keydown', (e) => { if (e.key === 'Escape' && modal && modal.classList.contains('open')) closeModal(); });
 
       const copyBtn = document.getElementById('copyEmailBtn');
       const emailLabel = document.getElementById('emailLabel');
