@@ -657,7 +657,100 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
       color: var(--text-muted);
     }
 
-    /* Opaque Starry Coming Soon Modal */
+    /* Custom Geometric Cursor — Rosetta Astrolabe Reticle (fine pointer desktop only) */
+    @media (hover: hover) and (pointer: fine) {
+      html.custom-cursor-active,
+      html.custom-cursor-active * {
+        cursor: none !important;
+      }
+    }
+
+    .rosetta-cursor-core,
+    .rosetta-cursor-orbit {
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: 250;
+      opacity: 0;
+      will-change: transform, opacity;
+      transition: opacity 0.22s ease;
+    }
+
+    .rosetta-cursor-core {
+      width: 24px;
+      height: 24px;
+    }
+
+    .rosetta-cursor-orbit {
+      width: 48px;
+      height: 48px;
+    }
+
+    .rosetta-cursor-core.visible,
+    .rosetta-cursor-orbit.visible {
+      opacity: 1;
+    }
+
+    .rosetta-cursor-core svg,
+    .rosetta-cursor-orbit svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      overflow: visible;
+    }
+
+    .cursor-core-inner {
+      transform-origin: 12px 12px;
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .rosetta-cursor-core.is-hover .cursor-core-inner {
+      transform: scale(1.18) rotate(45deg);
+    }
+
+    .rosetta-cursor-core.is-down .cursor-core-inner {
+      transform: scale(0.76) rotate(45deg);
+    }
+
+    .cursor-orbit-ring {
+      transform-origin: 24px 24px;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+    }
+
+    .cursor-orbit-brackets {
+      transform-origin: 24px 24px;
+      opacity: 0;
+      transform: scale(0.75) rotate(-25deg);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+    }
+
+    .rosetta-cursor-orbit.is-hover .cursor-orbit-ring {
+      transform: scale(1.24);
+      opacity: 0.95;
+    }
+
+    .rosetta-cursor-orbit.is-hover .cursor-orbit-brackets {
+      opacity: 1;
+      transform: scale(1.18) rotate(0deg);
+    }
+
+    .rosetta-cursor-orbit.is-down .cursor-orbit-ring {
+      transform: scale(0.68);
+    }
+
+    .rosetta-cursor-orbit.is-down .cursor-orbit-brackets {
+      transform: scale(0.82) rotate(12deg);
+    }
+
+    @media (hover: none), (pointer: coarse) {
+      .rosetta-cursor-core,
+      .rosetta-cursor-orbit {
+        display: none !important;
+      }
+    }
+
+    /* Observatory Lab Vault Modal (Matches Ancient Telemetry Observatory Aesthetic) */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -665,7 +758,11 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
       height: 100vh;
       height: 100dvh;
       z-index: 100;
-      background: #06070a;
+      background-color: #07080c;
+      background-image:
+        radial-gradient(ellipse 56% 48% at 50% 48%, rgba(229, 192, 123, 0.085) 0%, rgba(52, 211, 153, 0.04) 44%, transparent 74%),
+        radial-gradient(ellipse 32% 52% at 0% 50%, rgba(229, 192, 123, 0.065) 0%, transparent 70%),
+        radial-gradient(ellipse 32% 52% at 100% 50%, rgba(52, 211, 153, 0.065) 0%, transparent 70%);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -696,40 +793,70 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
     .modal-content {
       position: relative;
       z-index: 2;
-      max-width: 520px;
+      max-width: 560px;
       width: 100%;
       text-align: center;
-      padding: 40px 28px;
-      transform: translateY(10px) scale(0.98);
-      transition: transform 0.28s ease;
+      padding: 34px 36px 30px;
+      border-radius: 20px;
+      background: linear-gradient(180deg, rgba(16, 19, 28, 0.92) 0%, rgba(9, 11, 17, 0.95) 100%);
+      border: 1px solid rgba(229, 192, 123, 0.22);
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.72), 0 0 42px rgba(229, 192, 123, 0.06);
+      transform: translateY(12px) scale(0.97);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .modal-content::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 16%;
+      right: 16%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(229, 192, 123, 0.58), rgba(52, 211, 153, 0.45), transparent);
+      pointer-events: none;
     }
 
     .modal-backdrop.open .modal-content {
       transform: translateY(0) scale(1);
     }
 
+    /* Precision Gold Corner Brackets on Vault Panel */
+    .modal-corner {
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      pointer-events: none;
+      border-color: rgba(229, 192, 123, 0.52);
+      border-style: solid;
+    }
+    .modal-corner.tl { top: 10px; left: 10px; border-width: 1.5px 0 0 1.5px; border-radius: 3px 0 0 0; }
+    .modal-corner.tr { top: 10px; right: 10px; border-width: 1.5px 1.5px 0 0; border-radius: 0 3px 0 0; }
+    .modal-corner.bl { bottom: 10px; left: 10px; border-width: 0 0 1.5px 1.5px; border-radius: 0 0 0 3px; }
+    .modal-corner.br { bottom: 10px; right: 10px; border-width: 0 1.5px 1.5px 0; border-radius: 0 0 3px 0; }
+
     .modal-close {
       position: fixed;
       top: 24px;
       right: 28px;
       z-index: 3;
-      width: 38px;
-      height: 38px;
+      width: 40px;
+      height: 40px;
       border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(229, 192, 123, 0.24);
+      background: rgba(10, 12, 18, 0.9);
       color: var(--text-secondary);
       font-size: 18px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+      transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
     }
 
     .modal-close:hover {
-      color: var(--text);
-      border-color: rgba(255, 255, 255, 0.3);
-      background: rgba(255, 255, 255, 0.08);
+      color: #fff6e0;
+      border-color: rgba(229, 192, 123, 0.6);
+      background: rgba(24, 22, 18, 0.94);
+      transform: rotate(90deg);
     }
 
     .modal-close:focus {
@@ -737,51 +864,137 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
     }
 
     .modal-close:focus-visible {
-      outline: 2px solid rgba(147, 197, 253, 0.85);
+      outline: 2px solid rgba(229, 192, 123, 0.85);
       outline-offset: 2px;
     }
 
+    .modal-hud-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 24px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
     .modal-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #d8c290;
+    }
+
+    .modal-morse {
       font-family: var(--font-mono);
       font-size: 11px;
-      letter-spacing: 0.28em;
-      text-transform: uppercase;
-      background: linear-gradient(90deg, #93c5fd 0%, #f5f5f7 50%, #f9a8d4 100%);
+      line-height: 1.4;
+      letter-spacing: 0.16em;
+      color: rgba(110, 231, 183, 0.86);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .modal-glyph-medallion {
+      width: 48px;
+      height: 48px;
+      margin: 0 auto 16px;
+      border-radius: 14px;
+      border: 1px solid rgba(229, 192, 123, 0.34);
+      background: radial-gradient(circle at 50% 35%, rgba(229, 192, 123, 0.16) 0%, rgba(12, 14, 21, 0.9) 75%);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #f3d596;
+      box-shadow: 0 0 24px rgba(229, 192, 123, 0.12);
+    }
+
+    .modal-glyph-medallion svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .modal-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4.8vw, 2.8rem);
+      font-weight: 600;
+      letter-spacing: -0.04em;
+      background: linear-gradient(180deg, #ffffff 14%, #f4ecd8 72%, #d2c19c 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
       margin-bottom: 14px;
     }
 
-    .modal-title {
-      font-family: var(--font-display);
-      font-size: clamp(2.1rem, 5.2vw, 3rem);
-      font-weight: 600;
-      letter-spacing: -0.04em;
-      color: var(--text);
-      margin-bottom: 14px;
+    .modal-divider {
+      position: relative;
+      width: 150px;
+      height: 1px;
+      margin: 0 auto 20px;
+      background: linear-gradient(90deg, transparent, rgba(229, 192, 123, 0.65) 35%, rgba(52, 211, 153, 0.65) 65%, transparent);
     }
 
-    .modal-divider {
-      width: 120px;
-      height: 1px;
-      margin: 0 auto 18px;
-      background: linear-gradient(90deg, transparent, rgba(147, 197, 253, 0.6), rgba(249, 168, 212, 0.6), transparent);
+    .modal-divider::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 6px;
+      height: 6px;
+      background: #34d399;
+      transform: translate(-50%, -50%) rotate(45deg);
+      box-shadow: 0 0 10px rgba(52, 211, 153, 0.85);
     }
 
     .modal-desc {
       font-size: 15px;
-      line-height: 1.6;
-      color: var(--text-secondary);
-      margin-bottom: 24px;
+      line-height: 1.62;
+      color: #c8cddb;
+      margin-bottom: 26px;
+    }
+
+    .modal-footer-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
     }
 
     .modal-tag {
       font-family: var(--font-mono);
-      font-size: 10.5px;
-      letter-spacing: 0.18em;
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(229, 192, 123, 0.78);
+      white-space: nowrap;
+    }
+
+    .modal-hint {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.13em;
       text-transform: uppercase;
       color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .modal-hint-touch {
+      display: none;
+    }
+
+    @media (hover: none), (pointer: coarse) {
+      .modal-hint-kbd {
+        display: none;
+      }
+      .modal-hint-touch {
+        display: inline;
+      }
     }
 
     /* Responsive */
@@ -826,6 +1039,35 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
       }
       .nav-link {
         display: none;
+      }
+      .modal-content {
+        padding: 24px 18px 20px;
+      }
+      .modal-hud-row {
+        margin-bottom: 18px;
+      }
+      .modal-kicker {
+        font-size: 9px;
+        letter-spacing: 0.11em;
+      }
+      .modal-morse {
+        font-size: 9.5px;
+        letter-spacing: 0.1em;
+      }
+      .modal-footer-bar {
+        gap: 8px;
+      }
+      .modal-tag,
+      .modal-hint {
+        font-size: 8.5px;
+        letter-spacing: 0.06em;
+      }
+      .modal-tag-extra {
+        display: none;
+      }
+      .modal-desc {
+        font-size: 14px;
+        margin-bottom: 20px;
       }
     }
   </style>
@@ -1104,17 +1346,61 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
     </footer>
   </div>
 
-  <!-- Opaque Starry Coming Soon Modal -->
+  <!-- Observatory Lab Vault Modal -->
   <div class="modal-backdrop" id="labModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="modalTitle" tabindex="-1">
     <canvas id="modalStars" aria-hidden="true"></canvas>
     <button class="modal-close" id="modalClose" aria-label="Close modal">&times;</button>
     <div class="modal-content">
-      <div class="modal-kicker">Coming Soon</div>
+      <span class="modal-corner tl" aria-hidden="true"></span>
+      <span class="modal-corner tr" aria-hidden="true"></span>
+      <span class="modal-corner bl" aria-hidden="true"></span>
+      <span class="modal-corner br" aria-hidden="true"></span>
+      <div class="modal-hud-row">
+        <span class="modal-kicker"><span class="live-dot"></span>In the Lab</span>
+        <span class="modal-morse" id="modalMorse">·–·· ·– –···</span>
+      </div>
+      <div class="modal-glyph-medallion" id="modalGlyph" aria-hidden="true"></div>
       <h2 class="modal-title" id="modalTitle">Project</h2>
       <div class="modal-divider"></div>
       <p class="modal-desc" id="modalDesc"></p>
-      <div class="modal-tag">Currently Under Construction</div>
+      <div class="modal-footer-bar">
+        <span class="modal-tag">Active Prototype<span class="modal-tag-extra"> · Coming Soon</span></span>
+        <span class="modal-hint"><span class="modal-hint-kbd">Esc to close</span><span class="modal-hint-touch">Tap outside to close</span></span>
+      </div>
     </div>
+  </div>
+
+  <!-- Custom Geometric Cursor: Rosetta Astrolabe Reticle -->
+  <div class="rosetta-cursor-orbit" id="cursorOrbit" aria-hidden="true">
+    <svg viewBox="0 0 48 48" fill="none">
+      <g class="cursor-orbit-ring">
+        <g id="cursorSpinGroup">
+          <!-- Segmented Sacred Astrolabe Octagon-Circle -->
+          <circle cx="24" cy="24" r="15.5" stroke="rgba(229, 192, 123, 0.58)" stroke-width="0.95" stroke-dasharray="14 6 4 6" />
+          <polygon points="24,5.5 37,11 42.5,24 37,37 24,42.5 11,37 5.5,24 11,11" stroke="rgba(52, 211, 153, 0.34)" stroke-width="0.75" />
+          <!-- 4 Cardinal Precision Needles -->
+          <path d="M24 4.5V9M24 39V43.5M4.5 24H9M39 24H43.5" stroke="rgba(229, 192, 123, 0.85)" stroke-width="1.05" stroke-linecap="round" />
+          <!-- Opposing Orbital Nodes -->
+          <circle cx="35" cy="13" r="1.5" fill="#34d399" />
+          <circle cx="13" cy="35" r="1.35" fill="#e5c07b" />
+        </g>
+      </g>
+      <!-- Lock-On Diamond Brackets (appear cleanly on interactive hover) -->
+      <g class="cursor-orbit-brackets">
+        <path d="M12 17V12H17M31 12H36V17M36 31V36H31M17 36H12V31" stroke="#34d399" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+    </svg>
+  </div>
+  <div class="rosetta-cursor-core" id="cursorCore" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none">
+      <g class="cursor-core-inner">
+        <!-- Razor Faceted 4-Point Geometric Compass Diamond -->
+        <polygon points="12,3.2 15.2,8.8 20.8,12 15.2,15.2 12,20.8 8.8,15.2 3.2,12 8.8,8.8" fill="rgba(8, 9, 13, 0.72)" stroke="#f6e3b6" stroke-width="1.15" stroke-linejoin="round" />
+        <!-- Inner Emerald Core Pinpoint -->
+        <polygon points="12,9.2 14.8,12 12,14.8 9.2,12" fill="#34d399" />
+        <circle cx="12" cy="12" r="1.1" fill="#ecfdf5" />
+      </g>
+    </svg>
   </div>
 
   <script is:inline>
@@ -2373,64 +2659,308 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
     })();
 
     // =========================================================================
-    // 5. OPAQUE STARRY COMING SOON MODAL + ONE-CLICK EMAIL COPY
+    // 5. OBSERVATORY LAB VAULT MODAL + ONE-CLICK EMAIL COPY
     // =========================================================================
     (function initModalAndFooter() {
       const modal = document.getElementById('labModal');
       const modalTitle = document.getElementById('modalTitle');
       const modalDesc = document.getElementById('modalDesc');
+      const modalMorse = document.getElementById('modalMorse');
+      const modalGlyph = document.getElementById('modalGlyph');
       const modalClose = document.getElementById('modalClose');
-      const starsCanvas = document.getElementById('modalStars');
-      const sctx = starsCanvas ? starsCanvas.getContext('2d') : null;
-      let stars = [], sw = 0, sh = 0, lastTrigger = null, lastInputWasKeyboard = false;
+      const vaultCanvas = document.getElementById('modalStars');
+      const vctx = vaultCanvas ? vaultCanvas.getContext('2d') : null;
+
+      let vw = 0, vh = 0, vdpr = 1;
+      let lastTrigger = null, lastInputWasKeyboard = false;
+      let vaultTime = 0;
+      const vPointer = { x: -9999, y: -9999, sx: -9999, sy: -9999, active: false };
+      let vaultGlyphs = [];
+      let vaultNodes = [];
+      let vaultDust = [];
+
+      const CHAR_MORSE = {
+        A: '.-', B: '-...', C: '-.-.', D: '-..', E: '.', F: '..-.', G: '--.',
+        H: '....', I: '..', J: '.---', K: '-.-', L: '.-..', M: '--', N: '-.',
+        O: '---', P: '.--.', Q: '--.-', R: '.-.', S: '...', T: '-', U: '..-',
+        V: '...-', W: '.--', X: '-..-', Y: '-.--', Z: '--..',
+        '0': '-----', '1': '.----', '2': '..---', '3': '...--', '4': '....-',
+        '5': '.....', '6': '-....', '7': '--...', '8': '---..', '9': '----.'
+      };
+
+      function toShortMorse(label) {
+        const maxLetters = window.innerWidth <= 480 ? 3 : 5;
+        const clean = (label || 'LAB').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, maxLetters);
+        return clean
+          .split('')
+          .map(c => (CHAR_MORSE[c] || '.').replace(/\./g, '·').replace(/-/g, '–'))
+          .join('  ');
+      }
 
       window.addEventListener('keydown', () => { lastInputWasKeyboard = true; }, true);
       window.addEventListener('pointerdown', () => { lastInputWasKeyboard = false; }, true);
+      window.addEventListener('pointermove', (e) => {
+        if (!modal || !modal.classList.contains('open')) return;
+        vPointer.x = e.clientX;
+        vPointer.y = e.clientY;
+        if (!vPointer.active) { vPointer.sx = e.clientX; vPointer.sy = e.clientY; }
+        vPointer.active = true;
+      }, { passive: true });
 
-      function setupStars() {
-        if (!starsCanvas || !sctx) return;
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        sw = window.innerWidth;
-        sh = window.innerHeight;
-        starsCanvas.width = Math.max(1, Math.round(sw * dpr));
-        starsCanvas.height = Math.max(1, Math.round(sh * dpr));
-        sctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        const colors = ['#93c5fd', '#f9a8d4', '#e4e4e7', '#c4b5fd'];
-        stars = Array.from({ length: 75 }, () => ({
-          x: Math.random() * sw,
-          y: Math.random() * sh,
-          r: 0.7 + Math.random() * 1.4,
+      function setupVault() {
+        if (!vaultCanvas || !vctx) return;
+        vw = window.innerWidth;
+        vh = window.innerHeight;
+        vdpr = Math.min(window.devicePixelRatio || 1, vw > 1800 ? 1.25 : 1.5);
+        vaultCanvas.width = Math.max(1, Math.round(vw * vdpr));
+        vaultCanvas.height = Math.max(1, Math.round(vh * vdpr));
+        vctx.setTransform(vdpr, 0, 0, vdpr, 0, 0);
+
+        vaultGlyphs = [];
+        const cols = Math.max(6, Math.floor(vw / 185));
+        const rows = Math.max(4, Math.floor(vh / 170));
+        for (let c = 0; c < cols; c++) {
+          for (let r = 0; r < rows; r++) {
+            const gx = ((c + 0.5) / cols) * vw + ((r % 2) * 20 - 10);
+            const gy = ((r + 0.5) / rows) * vh;
+            // Keep center clear behind the chamber card
+            const dx = Math.abs(gx - vw * 0.5);
+            const dy = Math.abs(gy - vh * 0.5);
+            if (dx < 260 && dy < 175) continue;
+            vaultGlyphs.push({
+              x: gx,
+              y: gy,
+              type: (c * 3 + r * 5) % 10,
+              size: 11 + ((c + r) % 3) * 2.2,
+              phase: Math.random() * Math.PI * 2,
+              glow: 0,
+              alt: (c + r) % 3 === 0
+            });
+          }
+        }
+
+        vaultNodes = [];
+        for (let i = 0; i < 12; i++) {
+          vaultNodes.push({
+            ring: i % 3,
+            angle: (i / 12) * Math.PI * 2,
+            speed: (i % 2 === 0 ? 1 : -1) * (0.06 + (i % 3) * 0.035),
+            hue: i % 2 === 0 ? 'gold' : 'bio',
+            size: 2.2 + (i % 2) * 0.9
+          });
+        }
+
+        vaultDust = Array.from({ length: Math.min(64, Math.max(24, Math.floor((vw * vh) / 28000))) }, (_, i) => ({
+          x: Math.random() * vw,
+          y: Math.random() * vh,
+          r: 0.7 + Math.random() * 1.1,
           phase: Math.random() * Math.PI * 2,
-          speed: 0.9 + Math.random() * 1.5,
-          color: colors[Math.floor(Math.random() * colors.length)]
+          speed: 0.8 + Math.random() * 1.1,
+          gold: i % 2 === 0
         }));
       }
 
-      const starLoop = createSafeLoop((now, dt) => {
-        if (!sctx || !(sw > 0 && sh > 0)) return;
-        sctx.clearRect(0, 0, sw, sh);
-        const motion = getMotionScale();
-        for (const s of stars) {
-          s.phase += s.speed * dt * motion;
-          sctx.globalAlpha = 0.2 + ((Math.sin(s.phase) + 1) * 0.5) * 0.65;
-          sctx.fillStyle = s.color;
-          sctx.beginPath();
-          sctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-          sctx.fill();
+      function drawVaultHelix(cx, dir, t) {
+        const steps = Math.min(54, Math.max(32, Math.floor(vh / 22)));
+        const amp = 24;
+        const sA = [], sB = [];
+        for (let i = 0; i <= steps; i++) {
+          const frac = i / steps;
+          const y = frac * vh;
+          const ang = frac * Math.PI * 4.6 + dir * t * 0.8;
+          sA.push({ x: cx + Math.sin(ang) * amp, y });
+          sB.push({ x: cx + Math.sin(ang + Math.PI) * amp, y });
         }
-        sctx.globalAlpha = 1;
-      }, 'modalStars');
+        vctx.lineWidth = 0.8;
+        vctx.setLineDash([5, 4]);
+        vctx.beginPath();
+        for (let i = 2; i < steps; i += 4) {
+          vctx.moveTo(sA[i].x, sA[i].y);
+          vctx.lineTo(sB[i].x, sB[i].y);
+        }
+        vctx.strokeStyle = 'rgba(229, 192, 123, 0.14)';
+        vctx.stroke();
+        vctx.setLineDash([]);
+
+        vctx.lineWidth = 1.1;
+        vctx.beginPath();
+        for (let i = 0; i <= steps; i++) (i === 0 ? vctx.moveTo(sA[i].x, sA[i].y) : vctx.lineTo(sA[i].x, sA[i].y));
+        vctx.strokeStyle = 'rgba(229, 192, 123, 0.24)';
+        vctx.stroke();
+
+        vctx.beginPath();
+        for (let i = 0; i <= steps; i++) (i === 0 ? vctx.moveTo(sB[i].x, sB[i].y) : vctx.lineTo(sB[i].x, sB[i].y));
+        vctx.strokeStyle = 'rgba(52, 211, 153, 0.24)';
+        vctx.stroke();
+      }
+
+      const vaultLoop = createSafeLoop((now, dt) => {
+        if (!vctx || !(vw > 0 && vh > 0)) return;
+        const motion = getMotionScale();
+        const effDt = dt * motion;
+        vaultTime += effDt;
+        const t = vaultTime;
+
+        if (vPointer.active) {
+          const f = 1 - Math.exp(-10 * dt);
+          vPointer.sx += (vPointer.x - vPointer.sx) * f;
+          vPointer.sy += (vPointer.y - vPointer.sy) * f;
+        }
+
+        vctx.clearRect(0, 0, vw, vh);
+
+        // 1. Subtle gold/emerald observatory dust (zero pastel confetti!)
+        for (const d of vaultDust) {
+          const a = 0.12 + ((Math.sin(t * d.speed + d.phase) + 1) * 0.5) * 0.26;
+          vctx.beginPath();
+          vctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+          vctx.fillStyle = d.gold ? `rgba(229, 192, 123, ${a})` : `rgba(110, 231, 183, ${a})`;
+          vctx.fill();
+        }
+
+        // 2. Centered Sacred-Geometry Astrolabe Blueprint framing the Vault Card
+        const cx = vw * 0.5;
+        const cy = vh * 0.5;
+        const baseR = Math.min(Math.max(vw, vh) * 0.42, 470);
+        const rings = [baseR * 0.56, baseR * 0.78, baseR * 1.0];
+
+        vctx.save();
+        vctx.translate(cx, cy);
+
+        // Radial star-chart crosshairs
+        vctx.strokeStyle = 'rgba(229, 192, 123, 0.065)';
+        vctx.lineWidth = 0.8;
+        vctx.beginPath();
+        for (let k = 0; k < 8; k++) {
+          const ang = (k / 8) * Math.PI * 2 + t * 0.015;
+          vctx.moveTo(Math.cos(ang) * rings[0] * 0.65, Math.sin(ang) * rings[0] * 0.65);
+          vctx.lineTo(Math.cos(ang) * rings[2] * 1.08, Math.sin(ang) * rings[2] * 1.08);
+        }
+        vctx.stroke();
+
+        // 3 Concentric Astrolabe Rings + Degree Ticks + Highlight Sweep
+        rings.forEach((r, idx) => {
+          if (!(r > 24)) return;
+          vctx.save();
+          vctx.rotate(t * (idx % 2 === 0 ? 0.045 : -0.032));
+          vctx.beginPath();
+          vctx.arc(0, 0, r, 0, Math.PI * 2);
+          vctx.strokeStyle = idx === 1 ? 'rgba(52, 211, 153, 0.16)' : 'rgba(229, 192, 123, 0.17)';
+          vctx.lineWidth = idx === 1 ? 1.1 : 0.9;
+          if (idx === 2) vctx.setLineDash([6, 9]);
+          vctx.stroke();
+          vctx.setLineDash([]);
+
+          if (idx === 0 || idx === 2) {
+            const ticks = idx === 0 ? 36 : 60;
+            vctx.beginPath();
+            for (let m = 0; m < ticks; m++) {
+              const a = (m / ticks) * Math.PI * 2;
+              const len = m % 6 === 0 ? 9 : 4;
+              vctx.moveTo(Math.cos(a) * (r - len), Math.sin(a) * (r - len));
+              vctx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+            }
+            vctx.strokeStyle = idx === 0 ? 'rgba(229, 192, 123, 0.22)' : 'rgba(52, 211, 153, 0.16)';
+            vctx.lineWidth = 0.8;
+            vctx.stroke();
+          }
+
+          vctx.beginPath();
+          vctx.arc(0, 0, r, 0, Math.PI * 0.3);
+          vctx.strokeStyle = idx % 2 === 0 ? 'rgba(229, 192, 123, 0.42)' : 'rgba(110, 231, 183, 0.38)';
+          vctx.lineWidth = 1.6;
+          vctx.stroke();
+          vctx.restore();
+        });
+
+        // Orbiting telemetry nodes + magnetic cursor reticle lines
+        const nPts = [];
+        for (const n of vaultNodes) {
+          n.angle += n.speed * effDt;
+          const r = rings[n.ring];
+          if (!(r > 24)) continue;
+          const nx = Math.cos(n.angle) * r;
+          const ny = Math.sin(n.angle) * r;
+          nPts.push({ wx: cx + nx, wy: cy + ny, hue: n.hue });
+          vctx.beginPath();
+          vctx.arc(nx, ny, n.size, 0, Math.PI * 2);
+          vctx.fillStyle = n.hue === 'gold' ? 'rgba(229, 192, 123, 0.78)' : 'rgba(110, 231, 183, 0.78)';
+          vctx.fill();
+          vctx.beginPath();
+          vctx.arc(nx, ny, n.size * 2.4, 0, Math.PI * 2);
+          vctx.strokeStyle = n.hue === 'gold' ? 'rgba(229, 192, 123, 0.22)' : 'rgba(52, 211, 153, 0.22)';
+          vctx.lineWidth = 0.8;
+          vctx.stroke();
+        }
+        vctx.restore();
+
+        // 3. Flank DNA Helices on Desktop / Ultrawide
+        if (vw >= 960) {
+          const wingX = Math.max(64, Math.min(180, (vw - 640) * 0.36));
+          drawVaultHelix(wingX, 1, t);
+          drawVaultHelix(vw - wingX, -1, t);
+        }
+
+        // 4. Cursor Rosetta Lantern & Reticle Threads inside Vault
+        if (vPointer.active) {
+          const lr = 210;
+          const lg = vctx.createRadialGradient(vPointer.sx, vPointer.sy, 4, vPointer.sx, vPointer.sy, lr);
+          lg.addColorStop(0, 'rgba(229, 192, 123, 0.13)');
+          lg.addColorStop(0.5, 'rgba(52, 211, 153, 0.045)');
+          lg.addColorStop(1, 'rgba(7, 8, 12, 0)');
+          vctx.fillStyle = lg;
+          vctx.beginPath();
+          vctx.arc(vPointer.sx, vPointer.sy, lr, 0, Math.PI * 2);
+          vctx.fill();
+
+          for (const np of nPts) {
+            const d = Math.hypot(np.wx - vPointer.sx, np.wy - vPointer.sy);
+            if (d < 260) {
+              const s = 1 - d / 260;
+              vctx.beginPath();
+              vctx.moveTo(vPointer.sx, vPointer.sy);
+              vctx.lineTo(np.wx, np.wy);
+              vctx.strokeStyle = np.hue === 'gold'
+                ? `rgba(229, 192, 123, ${s * 0.28})`
+                : `rgba(110, 231, 183, ${s * 0.28})`;
+              vctx.lineWidth = 0.8;
+              vctx.setLineDash([4, 5]);
+              vctx.stroke();
+              vctx.setLineDash([]);
+            }
+          }
+        }
+
+        // 5. Drifting Carved Pharaoh Hieroglyphs around the Vault Perimeter
+        const glowLerp = 1 - Math.exp(-9 * dt);
+        for (const g of vaultGlyphs) {
+          let targetGlow = 0;
+          if (vPointer.active) {
+            const d = Math.hypot(g.x - vPointer.sx, g.y - vPointer.sy);
+            if (d < 210) targetGlow = Math.pow(1 - d / 210, 1.35);
+          }
+          g.glow += (targetGlow - g.glow) * glowLerp;
+          const breath = Math.sin(t * 0.8 + g.phase) * 0.03;
+          const alpha = Math.min(0.74, Math.max(0.08, 0.14 + breath + g.glow * 0.58));
+          drawHieroglyph(vctx, g.type, g.x, g.y, g.size + g.glow * 2.2, alpha, g.glow > 0.14 || !g.alt, g.glow * 0.8, g.alt && g.glow <= 0.14);
+        }
+      }, 'modalVault');
 
       function openModal(name, desc, triggerEl) {
         if (!modal || !modalTitle || !modalDesc) return;
         lastTrigger = triggerEl || null;
         modalTitle.textContent = name || 'Project';
         modalDesc.textContent = desc || '';
+        if (modalMorse) modalMorse.textContent = toShortMorse(name);
+        if (modalGlyph) {
+          const iconSvg = triggerEl ? triggerEl.querySelector('.lab-glyph svg') : null;
+          modalGlyph.innerHTML = iconSvg ? iconSvg.outerHTML : '';
+        }
         modal.classList.add('open');
         modal.setAttribute('aria-hidden', 'false');
         document.body.style.overflow = 'hidden';
-        setupStars();
-        starLoop.start();
+        setupVault();
+        vaultLoop.start();
         if (lastInputWasKeyboard && modalClose) modalClose.focus({ preventScroll: true });
         else modal.focus({ preventScroll: true });
       }
@@ -2440,12 +2970,16 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
         modal.classList.remove('open');
         modal.setAttribute('aria-hidden', 'true');
         document.body.style.overflow = '';
-        starLoop.stop();
+        vPointer.active = false;
+        vaultLoop.stop();
         if (lastTrigger && typeof lastTrigger.focus === 'function') lastTrigger.focus({ preventScroll: true });
       }
 
       window.addEventListener('resize', () => {
-        if (modal && modal.classList.contains('open')) setupStars();
+        if (modal && modal.classList.contains('open')) {
+          setupVault();
+          if (modalMorse && modalTitle) modalMorse.textContent = toShortMorse(modalTitle.textContent);
+        }
       }, { passive: true });
 
       document.querySelectorAll('.lab-card').forEach(btn => {
@@ -2474,6 +3008,96 @@ const ogImageURL = new URL('/og-default.png', Astro.site).href;
           }
         });
       }
+    })();
+
+    // =========================================================================
+    // 6. CUSTOM GEOMETRIC CURSOR: ROSETTA ASTROLABE RETICLE (DESKTOP MOUSE ONLY)
+    // =========================================================================
+    (function initGeometricCursor() {
+      const finePointer = typeof window.matchMedia === 'function'
+        && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      if (!finePointer) return;
+
+      const coreEl = document.getElementById('cursorCore');
+      const orbitEl = document.getElementById('cursorOrbit');
+      const spinGroup = document.getElementById('cursorSpinGroup');
+      if (!coreEl || !orbitEl) return;
+
+      let active = false;
+      let tx = -200, ty = -200;
+      let ox = -200, oy = -200;
+      let spinAngle = 0;
+      let hovering = false;
+
+      const INTERACTIVE_SEL = 'a, button, [role="button"], .flagship-card, .lab-card, .modal-close, .monogram';
+
+      function showCursor(x, y) {
+        if (!active) {
+          active = true;
+          ox = x;
+          oy = y;
+          document.documentElement.classList.add('custom-cursor-active');
+          coreEl.classList.add('visible');
+          orbitEl.classList.add('visible');
+        }
+      }
+
+      function hideCursor() {
+        active = false;
+        coreEl.classList.remove('visible', 'is-down');
+        orbitEl.classList.remove('visible', 'is-down');
+      }
+
+      window.addEventListener('pointermove', (e) => {
+        if (e.pointerType && e.pointerType !== 'mouse') {
+          hideCursor();
+          document.documentElement.classList.remove('custom-cursor-active');
+          return;
+        }
+        tx = e.clientX;
+        ty = e.clientY;
+        showCursor(tx, ty);
+        // Instant 1:1 hardware-feeling precision for the core diamond
+        coreEl.style.transform = `translate3d(${tx - 12}px, ${ty - 12}px, 0)`;
+
+        const isInteractive = !!(e.target && e.target.closest && e.target.closest(INTERACTIVE_SEL));
+        if (isInteractive !== hovering) {
+          hovering = isInteractive;
+          coreEl.classList.toggle('is-hover', hovering);
+          orbitEl.classList.toggle('is-hover', hovering);
+        }
+      }, { passive: true });
+
+      window.addEventListener('pointerdown', (e) => {
+        if (e.pointerType && e.pointerType !== 'mouse') return;
+        coreEl.classList.add('is-down');
+        orbitEl.classList.add('is-down');
+      }, { passive: true });
+
+      window.addEventListener('pointerup', () => {
+        coreEl.classList.remove('is-down');
+        orbitEl.classList.remove('is-down');
+      }, { passive: true });
+
+      document.addEventListener('mouseleave', hideCursor);
+      window.addEventListener('blur', hideCursor);
+
+      const cursorLoop = createSafeLoop((now, dt) => {
+        if (!active) return;
+        const follow = 1 - Math.exp(-15 * dt);
+        ox += (tx - ox) * follow;
+        oy += (ty - oy) * follow;
+        orbitEl.style.transform = `translate3d(${(ox - 24).toFixed(2)}px, ${(oy - 24).toFixed(2)}px, 0)`;
+
+        // Smooth continuous astrolabe spin (accelerates slightly on hover lock!)
+        const spinSpeed = hovering ? 62 : 22;
+        spinAngle = (spinAngle + spinSpeed * dt * getMotionScale()) % 360;
+        if (spinGroup) {
+          spinGroup.setAttribute('transform', `rotate(${spinAngle.toFixed(2)} 24 24)`);
+        }
+      }, 'rosettaCursor');
+
+      cursorLoop.start();
     })();
   </script>
 </body>
